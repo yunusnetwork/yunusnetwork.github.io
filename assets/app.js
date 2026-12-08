@@ -800,14 +800,18 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
   function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
     pts = Array.from({ length: Math.round(innerWidth * innerHeight / 24000) }, () => ({ x: Math.random() * W, y: Math.random() * H, g: GL[Math.random() * GL.length | 0],
       s: (12 + Math.random() * 16) * d, v: (.08 + Math.random() * .22) * d, a: .05 + Math.random() * .12 })); }
-  function draw() {
-    cx.clearRect(0, 0, W, H);
-    cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#e8b04a';
-    for (const p of pts) { cx.globalAlpha = p.a; cx.font = `${p.s}px "Noto Sans Tifinagh", sans-serif`; cx.fillText(p.g, p.x, p.y);
-      if (!reduce) { p.y -= p.v; if (p.y < -30) { p.y = H + 20; p.x = Math.random() * W; } } }
+  let gold = '#e8b04a', lastT = 0;
+  const readGold = () => { gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#e8b04a'; };
+  readGold(); new MutationObserver(readGold).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  function draw(t = 0) {
     if (!reduce) requestAnimationFrame(draw);
+    if (document.hidden || (t && t - lastT < 33)) return;          // about 30 frames a second is plenty for slow drift
+    const k = lastT ? Math.min(3, (t - lastT) / 16.7) : 1; lastT = t || performance.now();
+    cx.clearRect(0, 0, W, H); cx.fillStyle = gold;
+    for (const p of pts) { cx.globalAlpha = p.a; cx.font = `${p.s}px "Noto Sans Tifinagh", sans-serif`; cx.fillText(p.g, p.x, p.y);
+      if (!reduce) { p.y -= p.v * k; if (p.y < -30) { p.y = H + 20; p.x = Math.random() * W; } } }
   }
-  size(); addEventListener('resize', size); document.fonts ? document.fonts.ready.then(draw) : draw();
+  size(); addEventListener('resize', size); document.fonts ? document.fonts.ready.then(() => draw()) : draw();
 
 
   /* =====================================================================
@@ -817,7 +821,7 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     const p = document.getElementById(id); if (!p) return;
     const b = p.closest('.browser');
     $$('.b-tab', b).forEach(t => { const on = t.dataset.p === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', on);
-      if (on && focus !== false) t.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+      if (on && focus !== false) { const n = t.closest('.b-nav'); if (n && n.scrollWidth > n.clientWidth) n.scrollTo({ left: t.offsetLeft - (n.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); } });
     $$('.panel', b).forEach(x => { if (x !== p) x.classList.remove('act', 'enter'); });
     p.classList.add('act'); p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter');
     if (p._onShow && !p._shown) { p._shown = true; p._onShow(); }
@@ -1249,6 +1253,44 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
   }
   $$('select').forEach(fancySelect);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === 'SELECT') fancySelect(n); else $$('select', n).forEach(fancySelect); }))).observe(document.body, { childList: true, subtree: true });
+
+
+  /* ---------- smooth wheel scrolling ---------- */
+  (function smoothWheel() {
+    if (reduce || matchMedia('(pointer: coarse)').matches) return;
+    let target = scrollY, cur = scrollY, running = false, own = false;
+    const root = document.documentElement;
+    const max = () => root.scrollHeight - innerHeight;
+    const canScroll = (el, dy) => {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        const s = getComputedStyle(el);
+        if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+          if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        }
+      }
+      return false;
+    };
+    const loop = () => {
+      cur += (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.5) cur = target;
+      own = true; root.style.scrollBehavior = 'auto'; scrollTo(0, cur);
+      if (cur !== target) requestAnimationFrame(loop); else { running = false; root.style.scrollBehavior = ''; }
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (document.querySelector('.cmd:not([hidden])') && e.target.closest('.cmd')) return;
+      let dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      // small fractional steps come from trackpads, which already scroll smoothly
+      if (e.deltaMode === 0 && Math.abs(e.deltaY) < 40 && !Number.isInteger(e.deltaY)) return;
+      if (canScroll(e.target, dy)) return;
+      e.preventDefault();
+      if (!running) { cur = scrollY; target = scrollY; }
+      target = Math.max(0, Math.min(max(), target + dy));
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: false });
+    // keyboard, scrollbar, links: follow whatever moved the page
+    addEventListener('scroll', () => { if (own) { own = false; return; } if (!running) { cur = target = scrollY; } }, { passive: true });
+  })();
 
   /* ---------- browsers start on their first demo (after every demo has registered its hooks) ---------- */
   $$('.browser').forEach(b => {

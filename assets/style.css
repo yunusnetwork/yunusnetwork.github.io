@@ -709,8 +709,8 @@ input[type=range]:focus { outline: none; }
 @keyframes rib { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 main > section.block { position: relative; isolation: isolate; }
 main > section.block::after { content: ""; position: absolute; z-index: -1; width: 46vw; height: 46vw; max-width: 640px; max-height: 640px; border-radius: 50%; pointer-events: none;
-  top: 8%; right: -14vw; filter: blur(80px); opacity: .16; background: radial-gradient(circle, var(--gold), transparent 65%); animation: drift 22s ease-in-out infinite alternate; }
-main > section.block:nth-of-type(even)::after { left: -16vw; right: auto; background: radial-gradient(circle, var(--teal), transparent 65%); animation-duration: 27s; }
+  top: 8%; right: -14vw; opacity: .14; background: radial-gradient(circle, var(--gold), transparent 62%); }
+main > section.block:nth-of-type(even)::after { left: -16vw; right: auto; background: radial-gradient(circle, var(--teal), transparent 62%); }
 main > section.block:nth-of-type(3n)::after { background: radial-gradient(circle, var(--indigo), transparent 65%); }
 @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6vw, 8vh) scale(1.15); } }
 html { overflow-x: clip; }
@@ -872,3 +872,7 @@ html { overflow-x: clip; }
 .hv-pipe span { width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--line2); position: relative; animation: pipeLit 1.8s ease-in-out infinite; }
 .hv-pipe span + span::before { content: ""; position: absolute; right: 100%; top: 50%; width: 10px; height: 1.5px; background: var(--line2); }
 @keyframes pipeLit { 0%, 100% { background: transparent; border-color: var(--line2); } 25% { background: var(--teal); border-color: var(--teal); } }
+
+#glyphs { will-change: contents; }
+.rib-t { will-change: transform; }
+html, body { overflow-anchor: none; }

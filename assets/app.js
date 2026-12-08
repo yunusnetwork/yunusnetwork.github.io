@@ -1012,5 +1012,92 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     showPanel($('.b-tab', b).dataset.p, false);
   });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('panel')) setTimeout(() => go(t.id), 60); }
+  /* =====================================================================
+     HUB MAP: one live tile per demo, click to jump there
+     ===================================================================== */
+  (function hub() {
+    const grid = $('#hubGrid'); if (!grid) return;
+    const loops = [];
+    const every = (ms, f) => { loops.push({ ms, f, h: null }); };
+    const cyc = (arr, ms, render) => { let i = 0; render(arr[0], 0); every(ms, () => { i = (i + 1) % arr.length; render(arr[i], i); }); };
+    const swap = (node, html) => { node.classList.remove('hvin'); void node.offsetWidth; node.innerHTML = html; node.classList.add('hvin'); };
+    const P = {
+      page() { const d = el('div', { class: 'hv-page' }); for (let i = 0; i < 9; i++) d.append(el('i', { style: `width:${55 + (i * 37) % 40}%` })); d.append(el('b', { class: 'beam' })); return d; },
+      ocr() { const d = el('div', { class: 'hv-ocr' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        const pairs = (S.ocr || []).map(x => [String(x.ocr).split(/\s+/).slice(0, 3).join(' '), String(x.read).split(/\s+/).slice(0, 3).join(' ')]);
+        cyc(pairs.length ? pairs : [['Ar\'bts', 'Arɣis']], 2600, p => swap(o, `<s>${esc(p[0])}</s><span>${esc(p[1])}</span>`)); return d; },
+      timeline() { const d = el('div', { class: 'hv-tl' }); [1893, 1918, 1951, 1997, 2003, 2006, 2007, 2008, 2009].forEach((y, i) => d.append(el('i', { style: `left:${(y - 1890) / 1.22}%;animation-delay:${i * .25}s`, title: y }))); d.append(el('small', { text: '1893' }), el('small', { class: 'r', text: '2009' })); return d; },
+      root() { const d = el('div', { class: 'hv-big' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        cyc(['təməẓẓuk', 'aɣrəm', 'tamajaq', 'əktəb'], 2200, w => swap(o, [...w].map(c => /[aăâeəiou]/.test(c) ? `<em>${c}</em>` : `<b>${c}</b>`).join(''))); return d; },
+      conj() { const d = el('div', { class: 'hv-conj' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        const V = VERBS.learn || Object.values(VERBS)[0]; const rows = V ? Object.entries(V.Y.rows) : [];
+        const lab = { '1.c.sg.': 'I', '2.c.sg.': 'you', '3.m.sg.': 'he', '3.f.sg.': 'she', '1.c.pl.': 'we', '2.m.pl.': 'you all', '3.m.pl.': 'they' };
+        const asp = ['did', 'did not', 'will', 'is doing'];
+        const items = []; rows.forEach(([p, f]) => asp.forEach((a, k) => lab[p] && items.push([lab[p], a, f[k]])));
+        if (items.length) cyc(items.filter((_, i) => i % 3 === 0), 1500, x => swap(o, `<small>${x[0]} · ${x[1]}</small><b>${esc(x[2])}</b>`)); return d; },
+      pron() { const d = el('div', { class: 'hv-conj' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        cyc(['təməẓẓuk', 'akli', 'tedist', 'ehăn', 'aɣrəm'], 2200, w => { const r = pron(w); swap(o, `<small>${esc(w)}</small><b>${esc(r ? r.r : w)}</b>`); }); return d; },
+      tif() { const d = el('div', { class: 'hv-tif' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        const regs = TIF ? Object.keys(TIF.TABLES).filter(k => !TIF.TABLES[k].arabic) : [];
+        cyc(regs.length ? regs : ['gof'], 1700, r => swap(o, `<span lang="tmh-Tfng">${esc(tif('tamajaq', r))}</span><small>${esc(TIF ? TIF.TABLES[r].name : '')}</small>`)); return d; },
+      wave() { const d = el('div', { class: 'hv-wave' }); for (let i = 0; i < 28; i++) d.append(el('i', { style: `animation-delay:${(i * 97 % 900) / 1000}s` })); return d; },
+      mt() { const d = el('div', { class: 'hv-mt' }), o = el('div', { class: 'hv-sw' }); d.append(o);
+        cyc([['Ma dər tole?', 'How are you?'], ['Alxer ɣas.', 'Only peace.'], ['əlmădă.', 'I learned.']], 2800, p => swap(o, `<span>${esc(p[0])}</span><i>→</i><b>${esc(p[1])}</b>`)); return d; },
+      voice() { const d = el('div', { class: 'hv-voice' }); d.append(el('b', { class: 'ring' }), el('span', { text: '▶' })); return d; },
+      edge() { const d = el('div', { class: 'hv-edge' }); ['browser', 'edge', 'GPU'].forEach(t => d.append(el('span', { text: t }))); d.append(el('i'), el('i')); return d; },
+      learn() { const d = el('div', { class: 'hv-learn' }); ['A1', 'A2', 'B1', 'B2', 'C1', 'teach'].forEach((t, i) => d.append(el('span', { text: t, style: `animation-delay:${i * .35}s` }))); return d; },
+      bars() { const d = el('div', { class: 'hv-bars' }); [70, 45, 88, 30, 60, 52].forEach((w, i) => d.append(el('i', { style: `--w:${w}%;animation-delay:${i * .15}s` }))); return d; },
+      auto() { const d = el('div', { class: 'hv-auto' }); ['daily brief', 'pipeline review', 'transcript sync'].forEach((t, i) => d.append(el('span', {}, el('i', { style: `animation-delay:${i * .6}s` }), t))); return d; },
+      num(v, sub) { return () => el('div', { class: 'hv-num' }, el('b', { text: v }), el('small', { text: sub })); },
+      stack() { const d = el('div', { class: 'hv-stack' }); ['digitize', 'pilot', 'judge', 'webhooks'].forEach((t, i) => d.append(el('span', { text: t, style: `--k:${i}` }))); return d; },
+      projects() { const d = el('div', { class: 'hv-chips' }); ['AI and ML', 'web', 'automation', 'data'].forEach(t => d.append(el('span', { text: t }))); return d; },
+    };
+    const T = [
+      ['aw', '1 · Read the sources', [
+        ['sc-fou', 'Handwritten dictionary', 'A vision LLM reads Foucauld\'s 2,027 manuscript pages', 'page', 2],
+        ['sc-ocr', 'OCR repair', 'Only the lines that failed go back to the model', 'ocr', 1],
+        ['lab-sources', 'Eleven dictionaries', '1893 to 2009, linked by root', 'timeline', 1]]],
+      ['aw', '2 · Model the language', [
+        ['lab-root', 'Consonant skeletons', 'Words aligned to their roots', 'root', 1],
+        ['lab-conj', 'Verb engine', 'Every person, every aspect', 'conj', 1],
+        ['lab-pron', 'Pronunciation', 'Say it like it\'s written', 'pron', 1],
+        ['lab-tif', 'Tifinagh', 'One spelling, every regional alphabet', 'tif', 1]]],
+      ['aw', '3 · Listen and speak', [
+        ['lab-asr', 'Speech recognition', 'MMS-1B fine-tuned on 51 h of radio', 'wave', 2],
+        ['lab-mt', 'Translation', 'NLLB-200 3.3B, Tamajaq ↔ English/French', 'mt', 1],
+        ['sc-voice', 'Synthetic voices', '9,343 clips that passed a judge', 'voice', 1]]],
+      ['aw', '4 · Ship it', [
+        ['lab-edge', 'Serving at the edge', 'Cloudflare + serverless GPU', 'edge', 2],
+        ['lab-learn', '102-lesson course', 'From A1 to able to teach', 'learn', 2]]],
+      ['ft', 'Flow Theory AI', [
+        ['ft-stratum', 'Stratum', 'Our operations agent, 65 tools', 'bars', 2],
+        ['ft-auto', 'Automations', 'Scheduled and event-driven', 'auto', 1],
+        ['ft-apt', 'Client results', 'Reclaimed weekly for APT Locator', P.num('~55 h', 'per week'), 1]]],
+      ['os', 'Open source', [
+        ['est', 'pagewise', 'Price a book before you digitize it', P.num('$14.76', '2,027 pages, batch'), 1],
+        ['pbList', 'Playbooks', 'Ten Claude Code skills from real runs', 'stack', 1],
+        ['projects', 'All projects', 'Filter by kind, open for the stack', 'projects', 2]]],
+    ];
+    T.forEach(([area, name, tiles]) => {
+      const g = el('div', { class: 'hub-row ' + area }, el('h3', {}, el('span', { text: name })));
+      const row = el('div', { class: 'hub-tiles' });
+      tiles.forEach(([id, title, line, kind, span]) => {
+        const prev = typeof kind === 'function' ? kind() : P[kind]();
+        const b = el('button', { class: 'tile', style: span > 1 ? 'grid-column: span 2' : '', 'aria-label': `${title}: ${line}` },
+          el('div', { class: 'tile-v' }, prev), el('b', { text: title }), el('small', { text: line }), el('span', { class: 'go', text: '↗' }));
+        b.addEventListener('click', () => go(id));
+        b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); });
+        row.append(b);
+      });
+      g.append(row); grid.append(g);
+    });
+    // run the cycling previews only while the map is on screen
+    let on = false;
+    const start = () => { if (on || reduce) return; on = true; loops.forEach(l => l.h = setInterval(l.f, l.ms)); };
+    const stop = () => { on = false; loops.forEach(l => clearInterval(l.h)); };
+    new IntersectionObserver(es => es.forEach(e => { grid.classList.toggle('live', e.isIntersecting); e.isIntersecting ? start() : stop(); }), { threshold: 0.05 }).observe(grid);
+    $$('.tile', grid).forEach((t, i) => t.style.setProperty('--d', (i % 4) * 70 + 'ms'));
+  })();
+
   $('#yr').textContent = new Date().getFullYear();
 })();

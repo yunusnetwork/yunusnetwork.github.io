@@ -474,7 +474,7 @@ say it    <span class="s">${esc(awIpa ? awIpa.r : '')}</span>   IPA <span class=
         const l = shift ? (KBS[k] || '') : KB[k];
         return el('button', { type: 'button', title: l ? `${k.toUpperCase()}${shift ? ' + Shift' : ''} → ${l}` : '', onclick: () => { if (!l) return; const i = $('#ossTif'); i.value += l; ossT(); } },
           el('b', { text: sign(l) }), k);
-      }), sel, sh);
+      }), sel.closest('.fsel') || sel, sh);
     }
     if (TIF) draw();
   })();
@@ -493,11 +493,23 @@ say it    <span class="s">${esc(awIpa ? awIpa.r : '')}</span>   IPA <span class=
     ['M', 'Multiply', 'Long-horizon bets built on a proven foundation.'],
   ];
   (function strat() {
-    const box = $('#strat'), d = $('#stratD');
-    const show = i => { $$('#strat button').forEach((b, j) => b.classList.toggle('on', j === i)); d.innerHTML = `<b>${STRAT[i][1]}.</b> ${esc(STRAT[i][2])}`; };
-    STRAT.forEach((s, i) => box.append(el('button', { type: 'button', onclick: () => { stop = true; show(i); }, onmouseenter: () => { stop = true; show(i); } }, el('b', { text: s[0] }), el('small', { text: s[1] }))));
-    let k = 0, stop = false; show(0);
-    if (!reduce) setInterval(() => { if (!stop) show(k = (k + 1) % STRAT.length); }, 2600);
+    const box = $('#strat'), W = 500;
+    box.className = 'strat wheel';
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><defs><linearGradient id="wg"><stop offset="0" stop-color="var(--teal)"/><stop offset="1" stop-color="var(--gold)"/></linearGradient></defs>
+      <circle cx="250" cy="250" r="205" class="wr"/><circle cx="250" cy="250" r="205" class="wa" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>`;
+    const c = el('div', { class: 'strat-c' }); box.append(c);
+    const setR = () => box.style.setProperty('--R', (box.clientWidth * 205 / W) + 'px');
+    const show = i => {
+      $$('#strat button').forEach((b, j) => b.classList.toggle('on', j === i));
+      $('.wa', box).setAttribute('stroke-dashoffset', 100 - (i + 1) * 100 / STRAT.length);
+      c.classList.remove('sw'); void c.offsetWidth; c.classList.add('sw');
+      c.replaceChildren(el('b', { text: STRAT[i][0] }), el('i', { text: STRAT[i][1] }), el('p', { text: STRAT[i][2] }));
+    };
+    STRAT.forEach((s, i) => box.append(el('button', { type: 'button', style: `--a:${i * 360 / STRAT.length}deg`, onclick: () => { stop = true; show(i); }, onmouseenter: () => { stop = true; show(i); } }, el('b', { text: s[0] }), el('small', { text: s[1] }))));
+    const d = $('#stratD'); if (d) d.hidden = true;
+    let k = 0, stop = false; show(0); setR(); addEventListener('resize', setR);
+    $('#ft-method')._onShow = setR;
+    if (!reduce) setInterval(() => { if (!stop && $('#ft-method').classList.contains('act')) show(k = (k + 1) % STRAT.length); }, 3000);
   })();
   function roi() {
     const h = +$('#roiH').value, w = +$('#roiW').value;
@@ -521,20 +533,31 @@ say it    <span class="s">${esc(awIpa ? awIpa.r : '')}</span>   IPA <span class=
       s: ['TypeScript', 'Postgres', 'PL/pgSQL'], m: ['Stored functions for the core workflows', 'Typed client over the SQL layer'], l: 'https://github.com/yunusnetwork/eventops' },
     { n: 'The Appraisers', c: 'ai data', d: 'Regression model for property valuation.',
       s: ['Python', 'scikit-learn', 'Pandas'], m: ['Feature engineering on property attributes', 'Model comparison and error analysis'] },
-    { n: 'YouTube → Telegram', c: 'auto', d: 'Bot that fetches YouTube videos and forwards them to Telegram channels.',
-      s: ['Python', 'Bots'], m: ['Polls channels, downloads, re-posts with metadata'], l: 'https://github.com/yunusnetwork/yt-to-telegram' },
-    { n: 'WhatsApp tag-all bot', c: 'auto', d: 'Mentions every member of a group when someone writes @everyone.',
-      s: ['Node.js', 'whatsapp-web.js'], m: ['Session persisted across restarts', 'Admin-only trigger'] },
     { n: 'Employee Management System', c: 'data', d: 'Team project run in Scrum: a terminal Java application over MySQL.',
       s: ['Java', 'MySQL', 'JDBC'], m: ['CRUD, search and reports over employee records', 'Sprint planning, reviews and retrospectives'] },
     { n: 'Patient data automation', c: 'auto data', d: 'At True Care Physicians: scripts that pull appointment records, flag patients due for annual visits and generate reports.',
       s: ['Python', 'SQL', 'HIPAA'], m: ['Date logic down to leap years', 'Validation before anything reaches the database'] },
   ];
+  const ART = {
+    'Afəssər': ['book', 'var(--gold)', 'var(--teal)'], 'Awalăn Anki updater': ['cards', 'var(--teal)', 'var(--indigo)'], 'Handy Pantry': ['jar', 'var(--green)', 'var(--gold)'],
+    'EventOps': ['cal', 'var(--indigo)', 'var(--teal)'], 'The Appraisers': ['chart', 'var(--gold)', 'var(--rose)'], 'Employee Management System': ['db', 'var(--teal)', 'var(--gold)'],
+    'Patient data automation': ['pulse', 'var(--rose)', 'var(--teal)'] };
+  const ICON = {
+    book: '<path d="M8 12h20a6 6 0 0 1 6 6v36a4 4 0 0 0-4-4H8z"/><path d="M58 12H38a6 6 0 0 0-6 6v36a4 4 0 0 1 4-4h22z"/><path d="M15 22h12M15 29h12M39 22h12M39 29h8"/>',
+    cards: '<rect x="14" y="10" width="30" height="40" rx="4" transform="rotate(-10 29 30)"/><rect x="22" y="14" width="30" height="40" rx="4"/><path d="M30 28l5 5 9-10"/>',
+    jar: '<path d="M22 10h20v8H22z"/><path d="M20 18h24a4 4 0 0 1 4 4v28a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V22a4 4 0 0 1 4-4z"/><path d="M16 34h32M24 42h4M32 42h4"/>',
+    cal: '<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="23" cy="36" r="2"/><circle cx="32" cy="36" r="2"/><circle cx="41" cy="44" r="3"/>',
+    chart: '<path d="M10 54h46M10 54V10"/><path d="M16 44l10-12 9 7 14-19"/><circle cx="49" cy="20" r="3"/><path d="M41 20h8v8"/>',
+    db: '<ellipse cx="32" cy="14" rx="18" ry="6"/><path d="M14 14v36c0 3.3 8 6 18 6s18-2.7 18-6V14"/><path d="M14 26c0 3.3 8 6 18 6s18-2.7 18-6M14 38c0 3.3 8 6 18 6s18-2.7 18-6"/>',
+    pulse: '<path d="M6 34h12l5-12 8 24 6-18 4 6h17"/><path d="M32 56s-20-11-20-26a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 3-1 6-2 8" opacity=".5"/>' };
+  const CATN = { ai: 'AI and ML', web: 'Web and apps', auto: 'Automation', data: 'Data' };
+  const projArt = p => { const a = ART[p.n] || ['chart', 'var(--gold)', 'var(--teal)'];
+    return el('div', { class: 'pa', style: `--c1:${a[1]};--c2:${a[2]}`, html: `<span class="pcat">${esc(CATN[p.c.split(' ')[0]] || '')}</span><svg viewBox="0 0 64 64">${ICON[a[0]]}</svg>` }); };
   (function projects() {
     const g = $('#projGrid');
     PROJ.forEach(p => {
       const card = el('article', { class: 'proj card reveal', 'data-cat': p.c, tabindex: 0, role: 'button', 'aria-expanded': 'false' },
-        el('h3', { text: p.n }), el('p', { text: p.d }), el('div', { class: 'chips' }, p.s.map(s => el('span', { text: s }))),
+        projArt(p), el('h3', { text: p.n }), el('p', { text: p.d }), el('div', { class: 'chips' }, p.s.map(s => el('span', { text: s }))),
         el('div', { class: 'more' }, el('ul', {}, p.m.map(x => el('li', { text: x })))),
         p.l ? el('a', { class: 'lk', href: p.l, target: '_blank', rel: 'noopener', text: p.l.replace(/^https:\/\//, '') + ' ↗', onclick: e => e.stopPropagation() }) : null);
       const tog = () => { const o = card.classList.toggle('open'); card.setAttribute('aria-expanded', o); };
@@ -738,7 +761,7 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     ['Lab · consonant skeletons', () => go('lab-root')], ['Lab · verb tables', () => go('lab-conj')], ['Lab · pronunciation', () => go('lab-pron')],
     ['Lab · Tifinagh', () => { go('lab-tif'); setTimeout(() => $('#tifIn').focus({ preventScroll: true }), 500); }], ['Lab · speech recognition and CER', () => go('lab-asr')],
     ['Lab · translation', () => go('lab-mt')], ['Lab · voice judge', () => go('lab-tts')], ['Showcase · handwritten dictionary', () => go('sc-fou')], ['Showcase · OCR repair', () => go('sc-ocr')], ['Showcase · synthetic voice', () => go('sc-voice')], ['Lab · edge architecture', () => go('lab-edge')], ['Lab · course', () => go('lab-learn')],
-    ['Open source libraries', () => go('oss')], ['Flow Theory AI', () => go('flow')], ['Stratum platform', () => go('ft-stratum')], ['Stratum workflow', () => go('ft-flow')], ['Automations', () => go('ft-auto')], ['STRATUM method', () => go('ft-method')], ['ROI calculator', () => go('ft-roi')], ['pagewise and playbooks', () => go('oss')], ['Projects', () => go('projects')],
+    ['Open source libraries', () => go('oss')], ['Flow Theory AI', () => go('flow')], ['Stratum platform', () => go('ft-stratum')], ['Stratum workflow', () => go('ft-flow')], ['Automations', () => go('ft-auto')], ['Client systems', () => go('ft-clients')], ['STRATUM method', () => go('ft-method')], ['ROI calculator', () => go('ft-roi')], ['pagewise and playbooks', () => go('oss')], ['Projects', () => go('projects')],
     ['Skills graph', () => go('t-skills')], ['Journey', () => go('t-journey')], ['Languages', () => go('t-langs')], ['Terminal', () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => tin.focus(), 400); }],
     ['Copy email', () => copy('yunuskoun@gmail.com', 'Email copied')], ['Open awalan.tdina.org ↗', () => window.open(LINKS.awalan, '_blank', 'noopener')],
     ['Open GitHub ↗', () => window.open(LINKS.github, '_blank', 'noopener')], ['Open LinkedIn ↗', () => window.open(LINKS.linkedin, '_blank', 'noopener')],
@@ -932,14 +955,6 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     ['Telegram', 1, 'Alerts, briefs and commands from a phone.'],
     ['Web fetch', 1, 'Reads public pages for company research.'],
   ];
-  (function tools() {
-    const box = $('#stTools'), info = $('#stToolInfo'), max = 22;
-    const show = i => { $$('button', box).forEach((b, j) => b.classList.toggle('on', j === i)); info.innerHTML = `<b>${esc(TOOLS[i][0])} · ${TOOLS[i][1]} tool${TOOLS[i][1] > 1 ? 's' : ''}.</b> ${esc(TOOLS[i][2])}`; };
-    TOOLS.forEach(([n, k], i) => box.append(el('button', { type: 'button', onclick: () => show(i), onmouseenter: () => show(i) },
-      el('span', { class: 'tn', text: n }), el('span', { class: 'tr' }, el('span', { class: 'fl', 'data-w': (100 * k / max) + '%' })), el('span', { class: 'v', text: k }))));
-    $('#ft-stratum')._onShow = () => requestAnimationFrame(() => requestAnimationFrame(() => $$('.fl', box).forEach(f => f.style.width = f.dataset.w)));
-    show(0);
-  })();
   const FLOW = [
     ['Lead', ['new-lead'], 'Company and contact records created and linked in the CRM; a Telegram ping.'],
     ['First call', ['book-meeting', 'client-summary'], 'The call is booked and synced to the CRM; reminders go out 2 h, 1 h, 30 and 15 minutes before; a context brief pulls everything known about the company.'],
@@ -952,14 +967,6 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     ['Delivery', ['solution-feedback-survey'], 'An acceptance survey to the same people, read out against the definition of done.'],
     ['Every day', ['daily-brief', 'weekly-report', 'pipeline-review', 'cash-position', 'audit-log'], 'The morning brief (calls, tasks, cash), pipeline health with next actions, weekly performance, and the full history of what the agent did.'],
   ];
-  (function flowline() {
-    const box = $('#stFlow'), info = $('#stFlowInfo');
-    const show = i => { $$('button', box).forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('past', j < i); });
-      info.replaceChildren(el('div', { class: 'sk' }, FLOW[i][1].map(s => el('code', { text: '/' + s }))), el('p', { text: FLOW[i][2] })); };
-    FLOW.forEach((f, i) => box.append(el('button', { type: 'button', onclick: () => { stopF = true; show(i); } }, el('i', { text: i + 1 }), el('span', { text: f[0] }))));
-    let k = 0, stopF = false; show(0);
-    if (!reduce) setInterval(() => { if (!stopF && $('#ft-flow').classList.contains('act')) show(k = (k + 1) % FLOW.length); }, 2800);
-  })();
   const AUTOS = [
     ['Scheduled', [['Daily brief', 'every morning', 'Calls, tasks and cash, sent to Telegram.'], ['CRM enrichment', 'daily', 'Fills empty company size, revenue estimate and audit price.'],
       ['Booking reminders', 'every 3 min', 'Telegram at 2 h, 1 h, 30 and 15 min before each call.'], ['Audit pipeline watcher', 'every 5 min', 'Creates a client interview booking page when an audit starts.'],
@@ -967,11 +974,184 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     ['Event-driven', [['Booking webhook', 'on booking', 'CRM and contact sync, intake fields, notifications; hiring calls go to a separate list.'],
       ['Transcript webhook', 'on transcript', 'Audit calls are distilled; other calls are attached to their company record.'], ['Job replay', 'on restart', 'Unfinished transcript jobs are re-run from a durable queue.']]],
   ];
+  /* ---------- Stratum as a hub: every connected system around the agent ---------- */
+  (function tools() {
+    const box = $('#stTools'), info = $('#stToolInfo');
+    const N = TOOLS.length, W = 600, C = W / 2, R = 205;
+    const pos = TOOLS.map((t, i) => { const a = (-90 + i * 360 / N) * Math.PI / 180; return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), c: Math.cos(a), s: Math.sin(a) }; });
+    let s = `<svg viewBox="-80 -10 ${W + 160} ${W + 20}" class="hubsvg" role="img" aria-label="Stratum connected to ${N} systems">
+      <defs><radialGradient id="coreG"><stop offset="0" stop-color="var(--gold)" stop-opacity=".95"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".55"/></radialGradient></defs>
+      <circle cx="${C}" cy="${C}" r="${R}" class="orbit"/><circle cx="${C}" cy="${C}" r="${R - 70}" class="orbit o2"/>`;
+    pos.forEach((p, i) => {
+      const inbound = i % 2;
+      s += `<line x1="${C}" y1="${C}" x2="${p.x}" y2="${p.y}" class="spoke" data-i="${i}"/>
+        <circle r="3.2" class="pk ${inbound ? 'in' : ''}"><animateMotion dur="${2.2 + (i % 4) * .55}s" begin="-${(i * .37 + .1).toFixed(2)}s" repeatCount="indefinite" path="M${C},${C} L${p.x.toFixed(1)},${p.y.toFixed(1)}" ${inbound ? 'keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}/></circle>`;
+    });
+    pos.forEach((p, i) => {
+      const k = TOOLS[i][1], r = 13 + Math.sqrt(k) * 4.2, lr = r + 12;
+      const anchor = p.c > .3 ? 'start' : p.c < -.3 ? 'end' : 'middle';
+      const lx = p.c * lr, ly = p.s * lr + (Math.abs(p.c) <= .3 ? (p.s > 0 ? 12 : -4) : 4);
+      s += `<g class="node" data-i="${i}" tabindex="0" style="--d:${i * 60}ms" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">
+        <circle r="${r.toFixed(1)}" class="nb"/><text class="nk" dy="4">${k}</text><text class="nl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${esc(TOOLS[i][0])}</text></g>`;
+    });
+    s += `<circle cx="${C}" cy="${C}" r="70" class="halo"/><circle cx="${C}" cy="${C}" r="62" fill="url(#coreG)" class="core"/>
+      <text x="${C}" y="${C - 2}" class="ct">Stratum</text><text x="${C}" y="${C + 20}" class="cs">65 tools</text></svg>`;
+    box.className = 'hubviz'; box.innerHTML = s;
+    const show = i => {
+      $$('.node', box).forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+      $$('.spoke', box).forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+      info.innerHTML = `<b>${esc(TOOLS[i][0])} · ${TOOLS[i][1]} tool${TOOLS[i][1] > 1 ? 's' : ''}</b><span>${esc(TOOLS[i][2])}</span>`;
+    };
+    $$('.node', box).forEach(n => { const i = +n.dataset.i; n.addEventListener('mouseenter', () => show(i)); n.addEventListener('click', () => show(i)); n.addEventListener('focus', () => show(i)); });
+    $('#ft-stratum')._onShow = () => requestAnimationFrame(() => box.classList.add('go'));
+    show(0);
+  })();
+
+  /* ---------- the consulting journey as a winding road ---------- */
+  (function flowline() {
+    const box = $('#stFlow'), info = $('#stFlowInfo');
+    let cur = 0, stopF = false, lens = [], path = null, dot = null, len = 0, mode = '';
+    const curve = pts => pts.slice(1).map((p2, i) => {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p3 = pts[i + 2] || p2;
+      return `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]},${p2[1]}`;
+    });
+    function build() {
+      const wide = box.clientWidth >= 640; mode = wide ? 'w' : 'n';
+      const N = FLOW.length, W = wide ? 1000 : 360, H = wide ? 330 : N * 74 + 30;
+      const pts = wide ? FLOW.map((f, i) => { const r = i < 5 ? 0 : 1, c = r ? 9 - i : i; return [110 + c * 195, r ? 245 : 80]; })
+        : FLOW.map((f, i) => [i % 2 ? 150 : 60, 45 + i * 74]);
+      const segs = curve(pts), d = `M${pts[0][0]},${pts[0][1]} ${segs.join(' ')}`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="road ${mode}"><path d="${d}" class="rd-base"/><path d="${d}" class="rd-prog"/><path d="${d}" class="rd-dash"/>`;
+      pts.forEach(([x, y], i) => {
+        const ly = wide ? (i < 5 ? y - 34 : y + 46) : y + 5, lx = wide ? x : 200, an = wide ? 'middle' : 'start';
+        s += `<g class="stop" data-i="${i}" tabindex="0" transform="translate(${x},${y})"><circle r="21" class="sb"/><text dy="5" class="sn">${i + 1}</text></g>
+          <text x="${lx}" y="${ly}" text-anchor="${an}" class="sl" data-i="${i}">${esc(FLOW[i][0])}</text>`;
+      });
+      s += `<circle r="9" class="car"/></svg>`;
+      box.className = 'roadbox'; box.innerHTML = s;
+      path = $('.rd-prog', box); dot = $('.car', box); len = path.getTotalLength();
+      const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); $('svg', box).append(tmp);
+      lens = pts.map((p, i) => { if (!i) return 0; tmp.setAttribute('d', `M${pts[0][0]},${pts[0][1]} ${segs.slice(0, i).join(' ')}`); return tmp.getTotalLength(); });
+      tmp.remove();
+      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+      $$('.stop, .sl', box).forEach(g => g.addEventListener('click', () => { stopF = true; show(+g.dataset.i); }));
+      $$('.stop', box).forEach(g => g.addEventListener('keydown', e => { if (e.key === 'Enter') { stopF = true; show(+g.dataset.i); } }));
+      place(lens[cur]); paint(cur);
+    }
+    let at = 0, raf = 0;
+    const place = l => { at = l; const p = path.getPointAtLength(l); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); path.style.strokeDashoffset = len - l; };
+    const paint = i => {
+      $$('.stop', box).forEach(g => { const j = +g.dataset.i; g.classList.toggle('on', j === i); g.classList.toggle('past', j < i); });
+      $$('.sl', box).forEach(g => g.classList.toggle('on', +g.dataset.i === i));
+      info.replaceChildren(el('div', { class: 'sk' }, FLOW[i][1].map(s => el('code', { text: '/' + s }))), el('p', { text: FLOW[i][2] }));
+    };
+    function show(i) {
+      cur = i; paint(i); cancelAnimationFrame(raf);
+      const from = at, to = lens[i], t0 = performance.now(), dur = reduce ? 0 : Math.min(1400, 300 + Math.abs(to - from) * 1.1);
+      const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; place(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+    $('#ft-flow')._onShow = () => { build(); show(0); };
+    addEventListener('resize', () => { if (path && (box.clientWidth >= 640 ? 'w' : 'n') !== mode) build(); });
+    if (!reduce) setInterval(() => { if (!stopF && path && $('#ft-flow').classList.contains('act')) show((cur + 1) % FLOW.length); }, 3000);
+  })();
+
+  /* ---------- automations: scheduled jobs as orbits, events as live wires ---------- */
   (function autos() {
     const box = $('#stAutos');
-    AUTOS.forEach(([g, rows]) => box.append(el('div', { class: 'ag' }, el('h4', { text: g }),
-      rows.map(([n, w, d]) => el('div', { class: 'au' }, el('span', { class: 'pulse-dot' }), el('b', { text: n }), el('code', { text: w }), el('p', { text: d }))))));
+    const per = { 'every 3 min': 3.5, 'every 5 min': 5.5, 'hourly': 9, 'daily': 16, 'every morning': 20 };
+    const cols = ['var(--gold)', 'var(--teal)', 'var(--indigo)', 'var(--rose)', 'var(--green)', 'var(--gold2)'];
+    const sched = AUTOS[0][1].slice().sort((a, b) => (per[a[1]] || 9) - (per[b[1]] || 9)), ev = AUTOS[1][1];
+    const W = 340, C = W / 2;
+    let s = `<svg viewBox="0 0 ${W} ${W}" class="orbits" role="img" aria-label="Scheduled automations">`;
+    sched.forEach((a, i) => {
+      const r = 46 + i * 21;
+      s += `<circle cx="${C}" cy="${C}" r="${r}" class="oring" data-i="${i}"/>
+        <g class="sat" data-i="${i}" style="animation-duration:${per[a[1]] || 9}s;animation-delay:-${(i * 1.7).toFixed(1)}s"><circle cx="${C + r}" cy="${C}" r="6.5" fill="${cols[i]}"/><circle cx="${C + r}" cy="${C}" r="11" fill="${cols[i]}" class="glow"/></g>`;
+    });
+    s += `<circle cx="${C}" cy="${C}" r="30" class="osun"/><text x="${C}" y="${C + 4}" class="st">clock</text></svg>`;
+    const legend = el('div', { class: 'olegend' }, sched.map((a, i) => el('button', { type: 'button', 'data-i': i },
+      el('i', { style: `background:${cols[i]}` }), el('b', { text: a[0] }), el('code', { text: a[1] }))));
+    const events = el('div', { class: 'wires' }, ev.map((a, i) => el('button', { type: 'button', class: 'wire', 'data-e': i },
+      el('span', { class: 'trg', text: a[1] }), el('span', { class: 'wtrack' }, el('i', { style: `animation-delay:${i * .7}s` }), el('i', { style: `animation-delay:${i * .7 + 1.1}s` })),
+      el('span', { class: 'act', text: a[0] }))));
+    const desc = el('p', { class: 'odesc' });
+    const left = el('div', { class: 'ocol' }, el('h4', { text: 'Scheduled' }), el('div', { class: 'owrap', html: s }), legend);
+    const right = el('div', { class: 'ocol' }, el('h4', { text: 'Event-driven' }), events, desc);
+    box.className = 'autos2'; box.replaceChildren(left, right);
+    const pick = (kind, i) => {
+      $$('.olegend button, .oring, .sat', box).forEach(x => x.classList.toggle('on', kind === 's' && +x.dataset.i === i));
+      $$('.wire', box).forEach(x => x.classList.toggle('on', kind === 'e' && +x.dataset.e === i));
+      const a = kind === 's' ? sched[i] : ev[i]; desc.innerHTML = `<b>${esc(a[0])}</b> <code>${esc(a[1])}</code><br>${esc(a[2])}`;
+    };
+    $$('.olegend button', box).forEach(b => { b.addEventListener('mouseenter', () => pick('s', +b.dataset.i)); b.addEventListener('click', () => pick('s', +b.dataset.i)); });
+    $$('.wire', box).forEach(b => { b.addEventListener('mouseenter', () => pick('e', +b.dataset.e)); b.addEventListener('click', () => pick('e', +b.dataset.e)); });
+    pick('s', 0);
   })();
+
+  /* ---------- Stratum deployed for clients ---------- */
+  const CLIENTS = [
+    { n: 'APT Locator', t: 'Apartment locating, U.S.', k: [['~55 h', 'reclaimed weekly'], ['$72K–120K', 'saved per year']], w: [
+      { t: 'Lead qualification', s: [['◎', 'New lead', 'web form, call or text'], ['✦', 'AI scoring', 'budget, move date, fit'], ['▤', 'CRM', 'record + best-fit locator'], ['➜', 'Follow-up', 'text and email in minutes']], o: 'Hot leads reach a locator before they call a competitor',
+        log: ['lead #{n} scored {p}/100 → routed to a locator', 'follow-up text sent {s}s after the form', 'lead #{n} marked cold: move date > 6 months'] },
+      { t: 'Unit research bot', s: [['◎', 'Criteria', 'beds, budget, area, pets'], ['⌕', 'Search', 'inventory and listings'], ['✦', 'Rank', 'fit, specials, commission'], ['➜', 'Shortlist', 'to the locator']], o: 'Hours of unit research become seconds',
+        log: ['shortlist of {k} units built in {s}s', '{k} units filtered out: no pets allowed', 'specials refreshed for {k} properties'] },
+      { t: 'Invoicing', s: [['◎', 'Lease signed', 'stage change in the CRM'], ['▤', 'Invoice', 'commission + PDF'], ['✉', 'Send and track', 'opened, due date'], ['✓', 'Reconcile', 'payment matched, reminders if late']], o: 'No commission falls through the cracks',
+        log: ['invoice #{n} generated and sent', 'payment matched to invoice #{n}', 'reminder sent: invoice #{n} is 7 days late'] }] },
+    { n: 'Elite Auto Plus', t: 'Car rental, Niger', k: [['7:00', 'daily fleet brief'], ['24/7', 'booking replies']], w: [
+      { t: 'Fleet status brief', s: [['◎', 'Bookings', 'rentals and returns'], ['✦', 'Status per car', 'out, due, idle, in service'], ['⚠', 'Exceptions', 'late returns, service due'], ['➜', '7:00 brief', 'to the manager\'s phone']], o: 'The whole fleet on one phone screen, every morning',
+        log: ['brief sent: {k} cars out, 2 due back today', 'car #{k} flagged: service due in 300 km', 'late return detected: car #{k}, 3 h'] },
+      { t: 'Payment follow-ups', s: [['◎', 'Rental closed', 'balance still open'], ['✉', 'Reminder 1', 'same day, polite'], ['✉', 'Reminder 2', 'after 3 days, with amount'], ['⚑', 'Escalate', 'to the manager, with history']], o: 'Late payments chased without anyone having to remember',
+        log: ['reminder 1 sent for rental #{n}', 'rental #{n} paid after reminder 2', 'escalated: rental #{n}, 9 days open'] },
+      { t: 'Booking intake', s: [['◎', 'Customer message', 'dates and car type'], ['⌕', 'Availability', 'checked against the fleet'], ['✦', 'Quote', 'price and deposit'], ['✓', 'Hold', 'car reserved, staff notified']], o: 'Requests answered in minutes, day or night',
+        log: ['quote sent in {s}s for a {k}-day rental', 'car #{k} held until deposit', 'request outside hours answered at 23:{k}'] }] },
+    { n: 'Empower Estates', t: 'Real-estate network', k: [['1', 'pipeline, not five inboxes'], ['weekly', 'pipeline review']], w: [
+      { t: 'CRM integration', s: [['◎', 'Lead sources', 'forms, ads, referrals'], ['✦', 'Clean', 'dedupe, enrich, tag'], ['▤', 'Pipeline', 'right stage, right agent'], ['✓', 'Tasks', 'follow-ups scheduled']], o: 'Every lead in one clean pipeline',
+        log: ['duplicate merged: lead #{n}', 'lead #{n} enriched and tagged "buyer"', 'follow-up task created for an agent'] },
+      { t: 'Weekly pipeline review', s: [['◷', 'Monday 8:00', 'scheduled'], ['⌕', 'Health check', 'stalled deals, no next step'], ['✦', 'Next actions', 'drafted per agent'], ['➜', 'Report', 'to the team lead']], o: 'Nothing stalls unnoticed',
+        log: ['{k} stalled deals found', 'next actions drafted for {k} agents', 'weekly report delivered'] }] },
+    { n: 'Arvyx', t: 'Property intelligence SaaS', k: [['< 1 min', 'address to memo'], ['300+', 'markets']], w: [
+      { t: 'Address to memo', s: [['◎', 'Address', 'one line in'], ['⌕', 'Owner + records', 'identity and history'], ['✦', 'Comps + ARV', 'ranked comps, defensible value'], ['▤', 'Score + memo', 'AI-written offering memorandum']], o: 'An investor-ready memo in under a minute',
+        log: ['memo generated in {s}s', '{k} comps ranked within 0.5 mi', 'deal score {p}/100 for a duplex'] }] },
+  ];
+  (function clients() {
+    const box = $('#clientViz'); if (!box) return;
+    let ci = 0, wi = 0, tick = 0, logT = 0;
+    const cbar = el('div', { class: 'cl-pick' }), wbar = el('div', { class: 'cl-wf' }), pipe = el('div', { class: 'cl-pipe' }),
+      out = el('div', { class: 'cl-out' }), kp = el('div', { class: 'cl-kpi' }), log = el('div', { class: 'cl-log', 'aria-live': 'off' });
+    CLIENTS.forEach((c, i) => cbar.append(el('button', { type: 'button', onclick: () => open(i, 0) }, el('b', { text: c.n.split(' ').map(w => w[0]).join('').slice(0, 2) }), el('span', {}, el('strong', { text: c.n }), el('small', { text: c.t })))));
+    box.append(el('div', { class: 'cl-gen' }, el('span', { class: 'cl-core', text: 'Stratum' }), el('span', { class: 'cl-arrow' }), el('span', { class: 'muted small', text: 'client generator → one instance per client' })), cbar, wbar,
+      el('div', { class: 'cl-stage' }, pipe, out), el('div', { class: 'cl-foot' }, kp, log));
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a));
+    const fill = t => t.replace('{n}', rnd(1200, 9800)).replace('{p}', rnd(62, 97)).replace('{s}', rnd(4, 58)).replace('{k}', rnd(3, 14));
+    const now = () => { const d = new Date(); return d.toTimeString().slice(0, 8); };
+    function open(i, j) {
+      ci = i; wi = j; const c = CLIENTS[i], w = c.w[j];
+      $$('button', cbar).forEach((b, k) => b.classList.toggle('on', k === i));
+      wbar.replaceChildren(...c.w.map((x, k) => el('button', { type: 'button', class: k === j ? 'on' : '', text: x.t, onclick: () => open(i, k) })));
+      pipe.replaceChildren(...w.s.flatMap((st, k) => [
+        k ? el('span', { class: 'cl-wire' }, el('i'), el('i')) : null,
+        el('div', { class: 'cl-step', style: `--d:${k * 90}ms` }, el('span', { class: 'cl-ic', text: st[0] }), el('b', { text: st[1] }), el('small', { text: st[2] }))]).filter(Boolean));
+      out.replaceChildren(el('span', { text: 'Outcome' }), el('b', { text: w.o }));
+      kp.replaceChildren(...c.k.map(k => el('div', {}, el('b', { text: k[0] }), el('span', { text: k[1] }))));
+      log.replaceChildren(); tick = 0; for (let k = 0; k < 3; k++) push();
+      pipe.classList.remove('in'); void pipe.offsetWidth; pipe.classList.add('in');
+    }
+    function push() {
+      const w = CLIENTS[ci].w[wi];
+      log.prepend(el('div', { class: 'ln' }, el('code', { text: now() }), el('span', { text: fill(w.log[tick++ % w.log.length]) })));
+      while (log.children.length > 4) log.lastChild.remove();
+    }
+    function run() {
+      const steps = $$('.cl-step', pipe); if (!steps.length) return;
+      const k = Math.floor(Date.now() / 900) % (steps.length + 2);
+      steps.forEach((s, j) => s.classList.toggle('hot', j === k));
+      out.classList.toggle('hot', k === steps.length);
+    }
+    window.__openClient = i => { open(i, 0); go('ft-clients'); };
+    $('#ft-clients')._onShow = () => { open(0, 0); if (!reduce) { setInterval(() => { if ($('#ft-clients').classList.contains('act')) run(); }, 300); logT = setInterval(() => { if ($('#ft-clients').classList.contains('act')) push(); }, 2600); } };
+  })();
+
 
   /* =====================================================================
      OPEN SOURCE: pagewise estimator, playbooks picker
@@ -999,6 +1179,76 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
     PB.forEach((p, i) => box.append(el('button', { type: 'button', text: p[0], onclick: () => show(i), onmouseenter: () => show(i) })));
     show(0);
   })();
+
+  /* =====================================================================
+     V2 VISUALS: client panel links, ROI picture, section ornaments, controls
+     ===================================================================== */
+  [['ft-apt', 0], ['ft-elite', 1], ['ft-empower', 2], ['ft-arvyx', 3]].forEach(([id, i]) => {
+    const p = document.getElementById(id); if (!p) return;
+    p.append(el('button', { type: 'button', class: 'btn small see-auto', onclick: () => window.__openClient && window.__openClient(i) }, 'See its automations running ▸'));
+  });
+
+  /* ROI as a picture: people-equivalents and a value band */
+  (function roiViz() {
+    const host = $('.roi-out'); if (!host) return;
+    const viz = el('div', { class: 'roi-viz' }), ppl = el('div', { class: 'ppl' }), cap = el('small', { class: 'ppl-c' }),
+      band = el('div', { class: 'vband' }, el('span', { class: 'vb' }), el('small', { class: 'v0', text: '$0' }), el('small', { class: 'v1', text: '$300K' }));
+    viz.append(el('div', {}, ppl, cap), band); host.after(viz);
+    const person = f => `<svg viewBox="0 0 24 32" class="pp"><defs><clipPath id="c${f}"><rect width="${24 * f}" height="32"/></clipPath></defs><g class="pg"><circle cx="12" cy="7" r="5"/><path d="M3 31v-8a9 9 0 0 1 18 0v8z"/></g><g class="pf" clip-path="url(#c${f})"><circle cx="12" cy="7" r="5"/><path d="M3 31v-8a9 9 0 0 1 18 0v8z"/></g></svg>`;
+    const upd = () => {
+      const h = +$('#roiH').value, w = +$('#roiW').value; let c1 = +$('#roiC1').value, c2 = +$('#roiC2').value; if (c1 > c2) [c1, c2] = [c2, c1];
+      const fte = h / 40, n = Math.max(1, Math.ceil(fte)); let html = '';
+      for (let i = 0; i < Math.min(n, 4); i++) html += person(Math.max(0, Math.min(1, fte - i)).toFixed(2));
+      ppl.innerHTML = html; cap.textContent = `≈ ${fte.toFixed(1)} full-time ${fte >= 1.05 ? 'people' : 'person'} of work, every week`;
+      const max = 300000, lo = Math.min(1, h * c1 * w / max), hi = Math.min(1, h * c2 * w / max);
+      $('.vb', band).style.cssText = `left:${lo * 100}%;width:${Math.max(1, (hi - lo) * 100)}%`;
+    };
+    ['roiH', 'roiC1', 'roiC2', 'roiW'].forEach(id => $('#' + id).addEventListener('input', upd)); upd();
+  })();
+
+  /* section numbers and Tifinagh ribbons between sections */
+  (function ornaments() {
+    const words = ['awalăn', 'tamajaq', 'tifinagh', 'ăɣrəm', 'tədist', 'aman', 'təməẓẓuk', 'əlmədă', 'tələqqe', 'ăɣăbar'];
+    const line = words.map(w => tif(w, 'gof')).join('  ·  ');
+    let k = 0;
+    $$('main > section.block').forEach((sec, i) => {
+      const h = $('.head h2', sec); if (h) { k++; h.prepend(el('span', { class: 'sec-no', 'aria-hidden': 'true', text: String(k).padStart(2, '0') })); }
+      if (i === 0) return;
+      const rib = el('div', { class: 'ribbon', 'aria-hidden': 'true' }, el('div', { class: 'rib-t' + (i % 2 ? ' rev' : ''), lang: 'tmh-Tfng', text: (line + '  ·  ').repeat(4) }));
+      sec.before(rib);
+    });
+  })();
+
+  /* sleeker controls: slider fill, custom dropdowns */
+  const rangeFill = r => r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  $$('input[type=range]').forEach(r => { rangeFill(r); r.addEventListener('input', () => rangeFill(r)); });
+  function fancySelect(sel) {
+    if (sel._fancy) return; sel._fancy = true;
+    const wrap = el('div', { class: 'fsel' }), btn = el('button', { type: 'button', class: 'fsel-b', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, el('span'), el('i', { text: '⌄' }));
+    const list = el('div', { class: 'fsel-l', role: 'listbox' });
+    if (sel.getAttribute('style')) wrap.setAttribute('style', sel.getAttribute('style').replace(/font-size[^;]*;?|padding[^;]*;?/g, ''));
+    sel.replaceWith(wrap); wrap.append(sel, btn, list); sel.classList.add('fsel-n'); sel.tabIndex = -1;
+    const label = () => { const o = sel.options[sel.selectedIndex]; $('span', btn).textContent = o ? o.text : ''; };
+    const build = () => {
+      list.replaceChildren(...[...sel.children].map(ch => ch.tagName === 'OPTGROUP'
+        ? el('div', { class: 'fsel-g' }, el('small', { text: ch.label }), [...ch.children].map(o => opt(o))) : opt(ch)));
+    };
+    const opt = o => el('button', { type: 'button', role: 'option', class: o.selected ? 'on' : '', 'data-v': o.value, text: o.text,
+      onclick: () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true })); label(); close(); btn.focus(); } });
+    const open = () => { build(); wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); const on = $('.on', list) || $('button', list); on && on.focus(); };
+    const close = () => { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => wrap.classList.contains('open') ? close() : open());
+    list.addEventListener('keydown', e => {
+      const bs = $$('button', list), i = bs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); bs[Math.min(bs.length - 1, i + 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); bs[Math.max(0, i - 1)].focus(); }
+      else if (e.key === 'Escape') { close(); btn.focus(); }
+    });
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    sel.addEventListener('change', label); label();
+  }
+  $$('select').forEach(fancySelect);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === 'SELECT') fancySelect(n); else $$('select', n).forEach(fancySelect); }))).observe(document.body, { childList: true, subtree: true });
 
   /* ---------- browsers start on their first demo (after every demo has registered its hooks) ---------- */
   $$('.browser').forEach(b => {
@@ -1043,13 +1293,14 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
       wave() { const d = el('div', { class: 'hv-wave' }); for (let i = 0; i < 28; i++) d.append(el('i', { style: `animation-delay:${(i * 97 % 900) / 1000}s` })); return d; },
       mt() { const d = el('div', { class: 'hv-mt' }), o = el('div', { class: 'hv-sw' }); d.append(o);
         cyc([['Ma dər tole?', 'How are you?'], ['Alxer ɣas.', 'Only peace.'], ['əlmădă.', 'I learned.']], 2800, p => swap(o, `<span>${esc(p[0])}</span><i>→</i><b>${esc(p[1])}</b>`)); return d; },
-      voice() { const d = el('div', { class: 'hv-voice' }); d.append(el('b', { class: 'ring' }), el('span', { text: '▶' })); return d; },
+      voice() { const d = el('div', { class: 'hv-voice' }); d.append(el('b', { class: 'vring' }), el('span', { text: '▶' })); return d; },
       edge() { const d = el('div', { class: 'hv-edge' }); ['browser', 'edge', 'GPU'].forEach(t => d.append(el('span', { text: t }))); d.append(el('i'), el('i')); return d; },
       learn() { const d = el('div', { class: 'hv-learn' }); ['A1', 'A2', 'B1', 'B2', 'C1', 'teach'].forEach((t, i) => d.append(el('span', { text: t, style: `animation-delay:${i * .35}s` }))); return d; },
       bars() { const d = el('div', { class: 'hv-bars' }); [70, 45, 88, 30, 60, 52].forEach((w, i) => d.append(el('i', { style: `--w:${w}%;animation-delay:${i * .15}s` }))); return d; },
       auto() { const d = el('div', { class: 'hv-auto' }); ['daily brief', 'pipeline review', 'transcript sync'].forEach((t, i) => d.append(el('span', {}, el('i', { style: `animation-delay:${i * .6}s` }), t))); return d; },
       num(v, sub) { return () => el('div', { class: 'hv-num' }, el('b', { text: v }), el('small', { text: sub })); },
       stack() { const d = el('div', { class: 'hv-stack' }); ['digitize', 'pilot', 'judge', 'webhooks'].forEach((t, i) => d.append(el('span', { text: t, style: `--k:${i}` }))); return d; },
+      pipe() { const d = el('div', { class: 'hv-pipe' }); for (let i = 0; i < 4; i++) d.append(el('span', { style: `animation-delay:${i * .45}s` })); return d; },
       projects() { const d = el('div', { class: 'hv-chips' }); ['AI and ML', 'web', 'automation', 'data'].forEach(t => d.append(el('span', { text: t }))); return d; },
     };
     const T = [
@@ -1070,7 +1321,8 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
         ['lab-edge', 'Serving at the edge', 'Cloudflare + serverless GPU', 'edge', 2],
         ['lab-learn', '102-lesson course', 'From A1 to able to teach', 'learn', 2]]],
       ['ft', 'Flow Theory AI', [
-        ['ft-stratum', 'Stratum', 'Our operations agent, 65 tools', 'bars', 2],
+        ['ft-stratum', 'Stratum', 'Our operations agent, 65 tools', 'bars', 1],
+        ['ft-clients', 'Client systems', 'Stratum deployed per client', 'pipe', 1],
         ['ft-auto', 'Automations', 'Scheduled and event-driven', 'auto', 1],
         ['ft-apt', 'Client results', 'Reclaimed weekly for APT Locator', P.num('~55 h', 'per week'), 1]]],
       ['os', 'Open source', [

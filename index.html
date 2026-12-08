@@ -231,13 +231,13 @@
 <section class="block" id="flow">
   <div class="head"><h2>Flow Theory AI</h2><p>Managing Partner since 2025. We map how a business really runs, find where AI creates leverage, then build and hand
   over the systems. <a href="https://www.flowtheoryai.com" target="_blank" rel="noopener">flowtheoryai.com ↗</a></p></div>
-  <div class="browser" id="ftB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Platform</span><button class="b-tab" data-p="ft-stratum" role="tab"><b>Stratum</b><small>our operations agent</small></button><button class="b-tab" data-p="ft-flow" role="tab"><b>From lead to delivery</b><small>24 skills, one workflow</small></button><button class="b-tab" data-p="ft-auto" role="tab"><b>Automations</b><small>scheduled and event-driven</small></button></div><div class="b-grp"><span>Method</span><button class="b-tab" data-p="ft-method" role="tab"><b>STRATUM method</b><small>seven phases</small></button><button class="b-tab" data-p="ft-roi" role="tab"><b>ROI model</b><small>what an automation is worth</small></button></div><div class="b-grp"><span>Clients</span><button class="b-tab" data-p="ft-apt" role="tab"><b>APT Locator</b><small>~55 h a week reclaimed</small></button><button class="b-tab" data-p="ft-arvyx" role="tab"><b>Arvyx</b><small>property intelligence SaaS</small></button><button class="b-tab" data-p="ft-elite" role="tab"><b>Elite Auto Plus</b><small>fleet agents, Niger</small></button><button class="b-tab" data-p="ft-empower" role="tab"><b>Empower Estates</b><small>CRM integration</small></button></div></nav><div class="b-stage">
+  <div class="browser" id="ftB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Platform</span><button class="b-tab" data-p="ft-stratum" role="tab"><b>Stratum</b><small>our operations agent</small></button><button class="b-tab" data-p="ft-flow" role="tab"><b>From lead to delivery</b><small>24 skills, one workflow</small></button><button class="b-tab" data-p="ft-auto" role="tab"><b>Automations</b><small>scheduled and event-driven</small></button><button class="b-tab" data-p="ft-clients" role="tab"><b>Client systems</b><small>Stratum, deployed for clients</small></button></div><div class="b-grp"><span>Method</span><button class="b-tab" data-p="ft-method" role="tab"><b>STRATUM method</b><small>seven phases</small></button><button class="b-tab" data-p="ft-roi" role="tab"><b>ROI model</b><small>what an automation is worth</small></button></div><div class="b-grp"><span>Clients</span><button class="b-tab" data-p="ft-apt" role="tab"><b>APT Locator</b><small>~55 h a week reclaimed</small></button><button class="b-tab" data-p="ft-arvyx" role="tab"><b>Arvyx</b><small>property intelligence SaaS</small></button><button class="b-tab" data-p="ft-elite" role="tab"><b>Elite Auto Plus</b><small>fleet agents, Niger</small></button><button class="b-tab" data-p="ft-empower" role="tab"><b>Empower Estates</b><small>CRM integration</small></button></div></nav><div class="b-stage">
 <article class="panel" id="ft-stratum">
   <h3>Stratum: the operations agent I built for the company</h3>
   <p class="muted">One assistant for the whole firm, answering from live data and acting through tools. A Claude agent on Node/Express with invite-only
   access, roles and per-user tool permissions and credentials. SQLite keeps chats, an audit log of every query and action, corrections that turn into
   learned rules, and 18 admin-editable workflow definitions injected into the agent. Alerts and commands also run through a Telegram bot, and a generator
-  builds a separate Stratum instance for each client. Click a bar to see what the agent does with that system.</p>
+  builds a separate Stratum instance for each client. Click a system to see what the agent does with that system.</p>
   <div class="tools" id="stTools"></div>
   <div class="tool-info" id="stToolInfo"></div>
 </article>
@@ -254,6 +254,12 @@
   <div class="autos" id="stAutos"></div>
   <p class="muted small">Lessons from running them became public playbooks: <a href="https://github.com/yunusnetwork/playbooks" target="_blank" rel="noopener">automation drift audits,
   webhook hardening, idempotent pollers, interview-to-report, the daily brief</a>.</p>
+</article>
+<article class="panel" id="ft-clients">
+  <h3>Stratum, deployed for clients</h3>
+  <p class="muted">The client generator gives each client its own Stratum instance: their tools, their workflows, their alerts. Pick a client and a
+  workflow to watch it run. Illustrative activity, built on the systems we deliver.</p>
+  <div id="clientViz"></div>
 </article>
 <article class="panel" id="ft-method">
   <h3>STRATUM, the method</h3>

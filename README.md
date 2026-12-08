@@ -2,11 +2,12 @@
 
 Personal site of Yunus Kounkourou. Static HTML, CSS and vanilla JS, no build step.
 
-Three showcases run on real project data in `showcase/`:
+* **Awalăn**: a showcase browser of 14 live demos on the project's real data. It covers a handwritten dictionary page beside its parsed entries,
+  OCR versus vision-LLM re-reading, synthetic-voice takes judged by the speech recogniser, speech recognition and translation results, and a CER aligner.
+  It also has the verb, pronunciation and Tifinagh engines, the edge architecture and the course.
+* **Flow Theory AI**: Stratum (tools by integration, the lead-to-delivery skill workflow, automations), the STRATUM method, an ROI model, client cases.
+* **Open source**: pagewise, playbooks, tifinagh, tamajaq-pronounce, tifinagh-keyboards, each with a small live demo.
+* Projects, a skills graph, a journey timeline, languages, a terminal and a Ctrl K palette.
 
-1. a handwritten page of Foucauld's Tuareg dictionary beside the entries parsed from it (hover to link them, magnifier, raw model reading);
-2. OCR versus vision-model re-reading of printed entry lines, with a character diff;
-3. synthetic-voice first takes that the speech recogniser rejected beside the retakes that passed.
-
-The language tools in the open-source section use [tifinagh](https://github.com/yunusnetwork/tifinagh) and
-[tamajaq-pronounce](https://github.com/yunusnetwork/tamajaq-pronounce) directly (`assets/js/`).
+The language tools run [tifinagh](https://github.com/yunusnetwork/tifinagh) and [tamajaq-pronounce](https://github.com/yunusnetwork/tamajaq-pronounce)
+directly (`assets/js/`). Showcase data lives in `showcase/`.

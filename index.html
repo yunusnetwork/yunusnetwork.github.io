@@ -1,183 +1,396 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yunus Kounkourou · AI & ML Engineer</title>
-<meta name="description" content="Yunus Kounkourou, AI and ML engineer. Vision-LLM digitisation, speech recognition and synthetic voices for Tamajaq, a low-resource language; AI systems for businesses; open-source tools.">
+<meta name="description" content="Yunus Kounkourou, AI and ML engineer, Managing Partner at Flow Theory AI. Built Awalăn: dictionaries, speech recognition, translation and synthetic voices for Tamajaq, a low-resource language. Open-source Tifinagh and pronunciation libraries.">
 <meta property="og:title" content="Yunus Kounkourou · AI & ML Engineer">
-<meta property="og:description" content="A handwritten dictionary turned into data, a speech recogniser and voices for a low-resource language, and the open-source tools behind them.">
+<meta property="og:description" content="Vision-LLM digitisation, speech recognition, translation and voices for a low-resource language; AI operations systems for businesses; open-source tools.">
 <meta property="og:image" content="https://yunusnetwork.github.io/images/yunus.jpg">
-<meta name="theme-color" content="#111214">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111214'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='%23f2b35c' font-family='sans-serif'>ⵢ</text></svg>">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='%23e8b04a' font-family='Georgia,serif' font-weight='700'>YK</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Tifinagh&family=Noto+Naskh+Arabic:wght@500&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script>try{const t=localStorage.getItem('yk-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
+<canvas id="glyphs" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <a class="logo" href="#top">Yunus Kounkourou</a>
-  <nav>
-    <a href="#work">Showcase</a>
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Home"><span class="lg-lat">YK</span><span class="lg-tif" lang="tmh-Tfng">ⵉⴾ</span></a>
+  <nav aria-label="Sections">
+    <a href="#awalan">Awalăn</a>
+    <a href="#flow">Flow Theory AI</a>
     <a href="#oss">Open source</a>
     <a href="#projects">Projects</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <div class="nav-tools">
+    <button class="kbd-btn" id="cmdOpen" aria-label="Open command palette"><span>Jump to</span><kbd>Ctrl K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme"><span class="sun">☀</span><span class="moon">☾</span></button>
+  </div>
 </header>
 
-<main id="top">
-
+<main id="main">
 <section class="hero">
-  <img class="photo" src="images/yunus.jpg" srcset="images/yunus-400.jpg 400w, images/yunus.jpg 800w" sizes="160px" width="800" height="800" alt="Portrait of Yunus Kounkourou">
-  <div>
-    <h1>I turn messy sources into working AI systems.</h1>
-    <p class="lead">AI and ML engineer, Georgia State University Honors College (Computer Science), Managing Partner at Flow Theory AI.
-    Since March 2025 I have been building <a href="https://awalan.tdina.org" target="_blank" rel="noopener">Awalăn</a>, the language technology
-    for Tamajaq (Tuareg), my native language: 16 printed and handwritten sources turned into one dictionary, a speech recogniser, a translator and
-    synthetic voices. Below are three of its problems, shown on the real data, then the tools I extracted from them.</p>
-    <div class="nums">
-      <div><b>7,000+</b><span>scanned pages read</span></div>
-      <div><b>95,000+</b><span>dictionary entries</span></div>
-      <div><b>51 h</b><span>radio speech aligned</span></div>
-      <div><b>3.3B</b><span>param translator fine-tuned</span></div>
+  <div class="hero-left">
+    <div class="hero-photo" id="photo">
+      <div class="ring"></div>
+      <img src="images/yunus.jpg" srcset="images/yunus-400.jpg 400w, images/yunus.jpg 800w" sizes="(max-width: 800px) 200px, 260px" width="800" height="800" alt="Portrait of Yunus Kounkourou">
     </div>
+    <div>
+      <h1 class="name"><span class="name-line" id="nameLine" data-script="lat">Yunus Kounkourou</span></h1>
+      <div class="scripts" role="group" aria-label="Show my name in another script">
+        <button data-s="lat" class="on">Latin</button>
+        <button data-s="tif" lang="tmh-Tfng">ⵜⵉⴼⵉⵏⴰⵖ</button>
+        <button data-s="arb" lang="ar">عربي</button>
+      </div>
+      <p class="role">I build <span class="typed" id="typed" aria-live="polite">speech recognition for a low-resource language</span><span class="caret">▍</span></p>
+      <p class="lead">AI and ML engineer, Computer Science graduate of Georgia State University's Honors College, and Managing Partner at <b>Flow Theory AI</b>. I fine-tune speech, translation and voice models, build the data pipelines that feed them, and ship them as products. The hard case I chose: <b>Tamajaq</b>, my mother tongue, a language with millions of speakers and almost no digital tools.</p>
+      <div class="cta">
+        <a class="btn primary" href="#awalan">See the work</a>
+        <a class="btn" href="#oss">Open source</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="term card" id="term" aria-label="Interactive terminal">
+    <div class="term-bar"><i></i><i></i><i></i><span>yunus@portfolio: ~</span><button class="term-x" id="termHelp" type="button">help</button></div>
+    <div class="term-out" id="termOut" role="log" aria-live="polite"></div>
+    <form class="term-in" id="termForm" autocomplete="off">
+      <span class="ps">❯</span><input id="termIn" aria-label="Terminal command" spellcheck="false" placeholder="try: tifinagh tamajaq   ·   pron təməẓẓuk   ·   conj write">
+    </form>
   </div>
 </section>
 
-<section class="block" id="work">
-  <p class="kicker">Showcase 1 of 3</p>
-  <h2>A handwritten dictionary, page by page</h2>
-  <p class="intro">Charles de Foucauld wrote his Tuareg dictionary by hand around 1910: 2,027 pages of French cursive with Tifinagh, special letters and
+<section class="stats" aria-label="Highlights">
+  <button class="stat" data-tip="Ten dictionaries plus a course vocabulary, 1893 to 2009, read from scans with vision-LLM pipelines and parsed by layout."><b data-count="95000" data-suffix="+">0</b><span>dictionary entries made searchable</span></button>
+  <button class="stat" data-tip="Masqueray 1893, Cid Kaoui, Nehlil, Foucauld (printed and handwritten), Prasse 2003, Heath 2006, Soutéba 2007, Sudlow 2008, Dictionnaire Imagé 2009, Prasse's Tahaggart course."><b data-count="11">0</b><span>dictionaries digitized and cross-linked</span></button>
+  <button class="stat" data-tip="500 radio news bulletins transcribed, settled between two listeners, and forced-aligned word by word on rented A40 GPUs."><b data-count="51" data-suffix=" h">0</b><span>radio speech aligned to the word</span></button>
+  <button class="stat" data-tip="MMS-1B speech recogniser, NLLB-200 3.3B translator, F5-TTS voices for three dialects, ByT5 corrector, KenLM decoders."><b data-count="1" data-suffix="B+">0</b><span>parameter models fine-tuned</span></button>
+  <button class="stat" data-tip="Synthetic word recordings published only if our own recogniser hears the right pronunciation."><b data-count="9343">0</b><span>voice clips that passed an automatic judge</span></button>
+  <button class="stat" data-tip="Saved per week for APT Locator through AI lead qualification, a research bot and invoice automation."><b data-count="55" data-prefix="~" data-suffix=" h">0</b><span>reclaimed weekly for a client</span></button>
+</section>
+<p class="stat-tip" id="statTip" aria-live="polite">Click a number to see where it comes from.</p>
+
+
+<section class="block" id="awalan">
+  <div class="head"><h2>Awalăn: the full language stack for Tuareg</h2><p>Since March 2025, from scanned books to a live product: 16 printed and handwritten sources read and linked by
+  consonantal root, grammar engines that conjugate every verb, a speech recogniser, a translator, synthetic voices and a 102-lesson course. Live at
+  <a href="https://awalan.tdina.org" target="_blank" rel="noopener">awalan.tdina.org ↗</a>. Pick a demo; each one runs on the project's real data.</p></div>
+  <div class="browser" id="awB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Data</span><button class="b-tab" data-p="sc-fou" role="tab"><b>Handwritten dictionary</b><small>vision LLM, 2,027 pages</small></button><button class="b-tab" data-p="sc-ocr" role="tab"><b>OCR repair</b><small>only the lines that failed</small></button><button class="b-tab" data-p="lab-sources" role="tab"><b>Eleven dictionaries</b><small>sources on one timeline</small></button><button class="b-tab" data-p="lab-pipe" role="tab"><b>Line to linked entry</b><small>the parsing pipeline</small></button><button class="b-tab" data-p="lab-root" role="tab"><b>Consonant skeletons</b><small>root alignment</small></button></div><div class="b-grp"><span>Models</span><button class="b-tab" data-p="lab-asr" role="tab"><b>Speech recognition</b><small>MMS-1B fine-tuned</small></button><button class="b-tab" data-p="lab-mt" role="tab"><b>Translation</b><small>NLLB-200 3.3B</small></button><button class="b-tab" data-p="sc-voice" role="tab"><b>Synthetic voice</b><small>F5-TTS, judged by ear</small></button><button class="b-tab" data-p="lab-tts" role="tab"><b>The voice judge</b><small>try a mishearing</small></button></div><div class="b-grp"><span>Engines</span><button class="b-tab" data-p="lab-conj" role="tab"><b>Verb engine</b><small>every person, every aspect</small></button><button class="b-tab" data-p="lab-pron" role="tab"><b>Pronunciation</b><small>respelling and IPA</small></button><button class="b-tab" data-p="lab-tif" role="tab"><b>Tifinagh</b><small>12 regional alphabets</small></button></div><div class="b-grp"><span>Product</span><button class="b-tab" data-p="lab-edge" role="tab"><b>Serving at the edge</b><small>Cloudflare + serverless GPU</small></button><button class="b-tab" data-p="lab-learn" role="tab"><b>102-lesson course</b><small>A1 to able to teach</small></button></div></nav><div class="b-stage"><article class="panel sc" id="sc-fou">
+  <h3>A handwritten dictionary, page by page</h3>
+  <p class="muted">Charles de Foucauld wrote his Tuareg dictionary by hand around 1910: 2,027 pages of French cursive with Tifinagh, special letters and
   abbreviations. The Internet Archive OCR averaged 36% confidence, so its text was useless. A vision model read every page into structured JSON in one
   batch job for <b>$14.76</b>. A parser then split the entries, converted Foucauld's spelling to the modern one, linked each word to the other dictionaries
   and added English. Point at an entry on either side.</p>
-  <div class="split">
+  <div class="fs-split">
     <div class="pane scan">
-      <div class="pane-bar"><span>Page 500, as scanned</span><button id="lensBtn" class="mini" aria-pressed="false">magnifier off</button></div>
-      <div class="page" id="page"><img src="showcase/foucauld-500.jpg" alt="Handwritten page 500 of Foucauld's Tuareg-French dictionary" width="1100" height="1733"><div class="bands" id="bands"></div><div class="lens" id="lens" hidden></div></div>
+      <div class="pane-bar"><span>Page 500, as scanned</span><button id="lensBtn" class="sbtn" aria-pressed="false">magnifier off</button></div>
+      <div class="page" id="page"><img src="showcase/foucauld-500.jpg" alt="Handwritten page 500 of Foucauld's Tuareg-French dictionary" width="1100" height="1733" loading="lazy"><div class="bands" id="bands"></div><div class="lens" id="lens" hidden></div></div>
     </div>
-    <div class="pane out">
+    <div class="pane sc-out">
       <div class="pane-bar"><span>What came out</span>
-        <div class="seg" role="group" aria-label="View"><button class="on" data-v="entries">entries</button><button data-v="raw">raw reading</button></div></div>
+        <div class="seg" id="fouView" role="group" aria-label="View"><button class="on" data-v="entries">entries</button><button data-v="raw">raw reading</button></div></div>
       <div id="entries" class="entries"></div>
       <pre id="raw" class="raw" hidden></pre>
     </div>
   </div>
-  <p class="note">The parser expands Foucauld's abbreviations: m. s. q. le pr. means the same as the preceding entry, sm. is a masculine noun.
-  The dictionary site has 15,673 entries from this manuscript, 11,927 of them linked to other dictionaries.</p>
-</section>
-
-<section class="block">
-  <p class="kicker">Showcase 2 of 3</p>
-  <h2>Repairing OCR only where it failed</h2>
-  <p class="intro">Foucauld's printed abridged dictionary (1918, 1,456 pages) has decent OCR overall, but its entry lines, the ones that matter, are full
+  <p class="muted small">The parser expands Foucauld's abbreviations: m. s. q. le pr. means the same as the preceding entry, sm. is a masculine noun.
+  15,673 entries from this manuscript are on the site, 11,927 of them linked to other dictionaries.</p>
+</article><article class="panel sc" id="sc-ocr">
+  <h3>Repairing OCR only where it failed</h3>
+  <p class="muted">Foucauld's printed abridged dictionary (1918, 1,456 pages) has decent OCR overall, but its entry lines, the ones that matter, are full
   of misread letters. Instead of re-reading whole pages, the 14,273 entry lines were cut out, stacked 30 to an image and re-read for <b>$3.79</b>.
-  Headwords flagged as unsure fell from <b>5,547 to 20</b>. Step through the lines: letters in colour are the ones the re-read changed.</p>
-  <div class="ocr card">
-    <div class="ocr-top"><button class="mini" id="ocrPrev" aria-label="Previous line">←</button><span id="ocrN"></span><button class="mini" id="ocrNext" aria-label="Next line">→</button></div>
-    <img id="ocrImg" alt="Scanned entry line of the printed dictionary">
+  Headwords flagged as unsure fell from <b>5,547 to 20</b>. Step through real lines; coloured letters are what the re-read changed.</p>
+  <div class="ocr">
+    <div class="ocr-top"><button class="sbtn" id="ocrPrev" aria-label="Previous line">←</button><span id="ocrN"></span><button class="sbtn" id="ocrNext" aria-label="Next line">→</button><div class="ocr-dots" id="ocrDots"></div></div>
+    <div class="ocr-img"><img id="ocrImg" alt="Scanned entry line of the printed dictionary"></div>
     <div class="ocr-rows">
       <div><span class="tag bad">Tesseract</span><p id="ocrA"></p></div>
       <div><span class="tag good">re-read</span><p id="ocrB"></p></div>
     </div>
   </div>
+  <p class="muted small">The same method, packaged: <a href="https://github.com/yunusnetwork/pagewise" target="_blank" rel="noopener">pagewise</a> (pilot, cost forecast, batch, stacked re-reads, quality gates).</p>
+</article><article class="lab panel" id="lab-sources">
+      <h3>Eleven dictionaries on one timeline</h3>
+      <p class="muted">Each bar is a source, sized by the entries it contributes to the site. Hover or tap one.</p>
+      <div class="srcs" id="srcs"></div>
+      <div class="src-info" id="srcInfo"></div>
+    </article><article class="lab panel" id="lab-pipe">
+      <h3>From a printed line to a linked entry</h3>
+      <div class="steps" id="pipeSteps" role="tablist"></div>
+      <pre class="code" id="pipeCode"></pre>
+      <p class="muted small" id="pipeNote"></p>
+    </article><article class="lab panel" id="lab-root">
+      <h3>Consonant skeletons</h3>
+      <p class="muted">Tamajaq dictionaries file words by consonantal root. A simplified version of the aligner: drop vowels, the future particle, person markers and gemination, and forms of one verb line up.</p>
+      <input class="in" id="rootIn" value="əktəb yəktăb kăttăbăɣ akătab əlməd lămmădăɣ" spellcheck="false" aria-label="Words to reduce to roots">
+      <div class="roots" id="rootOut"></div>
+    </article><article class="lab panel" id="lab-asr">
+      <h3>Speech recognition: MMS-1B fine-tuned on Tamajaq</h3>
+      <div class="split">
+        <div>
+          <p class="muted">wav2vec2 CTC, adapter stage then full fine-tune, KenLM 4-gram + 1.3M-word lexicon for read speech, eight training rounds with pseudo-labels from radio. Letter error rate, lower is better.</p>
+          <div class="seg" id="asrSet"><button data-k="read" class="on">Read speech</button><button data-k="radio">Radio rounds</button></div>
+          <div class="chart" id="asrChart"></div>
+          <p class="muted small" id="asrNote"></p>
+        </div>
+        <div>
+          <h4>Character error rate, with alignment</h4>
+          <p class="muted">The metric behind every number here. Loose mode ignores dots and breves, the marks a recogniser can't hear well.</p>
+          <label class="lbl">reference<input class="in" id="cerRef" value="ma dər tole ?" spellcheck="false"></label>
+          <label class="lbl">hypothesis<input class="in" id="cerHyp" value="ma dar tola ?" spellcheck="false"></label>
+          <label class="tog"><input type="checkbox" id="cerLoose"> loose (ignore diacritics)</label>
+          <div class="align" id="cerAlign"></div>
+          <div class="cer-num" id="cerNum"></div>
+        </div>
+      </div>
+    </article><article class="lab panel" id="lab-mt">
+      <h3>Translation: NLLB-200 fine-tuned</h3>
+      <p class="muted">Tamajaq to English, chrF++ on held-out sets (higher is better). 384k training pairs: radio, Bible verses, dictionary examples, and pairs generated from verified grammar rules.</p>
+      <div class="pills" id="mtModels"></div>
+      <div class="chart" id="mtChart"></div>
+    </article><article class="panel sc" id="sc-voice">
+  <h3>A voice checked by an ear</h3>
+  <p class="muted">I fine-tuned F5-TTS on aligned New Testament recordings so that every dictionary word can be heard, including the 20,000 that nobody
+  has recorded. No one can listen to 20,000 clips, so my own speech recogniser does: its hearing and the word are both turned into a pronunciation
+  respelling, and a clip is published only if they match. Failed clips are synthesised again with new seeds. First takes that failed, beside the takes
+  that passed:</p>
+  <div class="voices" id="voices"></div>
+  <p class="muted small">Of 12,420 weak clips made again this way, 4,754 were replaced. 9,343 synthetic clips are live on the dictionary.</p>
+</article><article class="lab panel" id="lab-tts">
+      <h3>The voice judge</h3>
+      <p class="muted">F5-TTS writes a clip; our recogniser listens; the IPA of what it heard is compared with the IPA of the word. Only "same" or "a / ă only" clips get published. Try a mishearing.</p>
+      <label class="lbl">word<input class="in" id="ttsWord" value="təməẓẓuk" spellcheck="false"></label>
+      <label class="lbl">recogniser heard<input class="in" id="ttsHeard" value="tamazzuk" spellcheck="false"></label>
+      <div class="judge" id="ttsOut"></div>
+    </article><article class="lab panel" id="lab-conj">
+      <h3>Verb engine: every person, every aspect</h3>
+      <p class="muted">Tables generated from Prasse's class models (rules from the grammar appendix, pp. 972 to 976), with his printed irregular forms taking priority. Pick a verb and a dialect.</p>
+      <div class="row">
+        <div class="pills" id="conjVerbs"></div>
+        <div class="seg" id="conjDia"><button data-d="Y" class="on">Tayərt</button><button data-d="W">Tawəlləmmət</button></div>
+        <label class="tog"><input type="checkbox" id="conjTif"> Tifinagh</label>
+      </div>
+      <div class="tablewrap"><table class="conj" id="conjTable"></table></div>
+    </article><article class="lab panel" id="lab-pron">
+      <h3>Pronunciation engine</h3>
+      <p class="muted">Respelling and IPA from rules in Prasse and Kossmann: stress, emphasis spreading, Tayərt palatalisation and sandhi between words.</p>
+      <div class="row">
+        <input class="in grow" id="pronIn" value="ad yəktəb" spellcheck="false" aria-label="Tamajaq word or phrase">
+        <div class="seg" id="pronDia"><button data-d="Y" class="on">Y</button><button data-d="W">W</button></div>
+      </div>
+      <div class="keys" data-for="pronIn"></div>
+      <div class="pron-out" id="pronOut"></div>
+    </article><article class="lab panel" id="lab-tif">
+      <h3>Tifinagh, region by region</h3>
+      <p class="muted">The same word in 12 regional sign sets and in Arabic script. One table drives the converter and the keyboards.</p>
+      <div class="row">
+        <input class="in grow" id="tifIn" value="tamajaq" spellcheck="false" aria-label="Tamajaq in Latin letters">
+        <label class="tog"><input type="checkbox" id="tifFin"> final vowels</label>
+        <label class="tog"><input type="checkbox" id="tifSp" checked> spaces</label>
+      </div>
+      <div class="keys" data-for="tifIn"></div>
+      <div class="tif-grid" id="tifGrid" aria-live="polite"></div>
+    </article><article class="lab panel" id="lab-edge">
+      <h3>Serving it for almost nothing</h3>
+      <p class="muted">Static site plus edge functions. Pick a request and watch the path it takes.</p>
+      <div class="pills" id="edgeReq"></div>
+      <div class="edge" id="edge">
+        <div class="node" data-n="browser"><b>Browser</b><small>vanilla JS, 95k entries client-side</small></div>
+        <div class="node" data-n="pages"><b>Cloudflare Pages</b><small>hashed assets, strict CSP</small></div>
+        <div class="node" data-n="fn"><b>Pages Functions</b><small>auth, rate limits, Turnstile</small></div>
+        <div class="node" data-n="d1"><b>D1 (SQLite)</b><small>suggestions, attempt counters</small></div>
+        <div class="node" data-n="r2"><b>R2</b><small>voice packs, Range requests</small></div>
+        <div class="node" data-n="gpu"><b>Runpod serverless GPU</b><small>speech model, scale to zero</small></div>
+      </div>
+      <p class="edge-note" id="edgeNote"></p>
+    </article><article class="lab panel" id="lab-learn">
+      <h3>A course that ends where the grammars end</h3>
+      <input type="range" id="learnR" min="0" max="5" value="0" aria-label="Course stage">
+      <div class="learn-out" id="learnOut"></div>
+    </article></div></div>
 </section>
 
-<section class="block">
-  <p class="kicker">Showcase 3 of 3</p>
-  <h2>A voice checked by an ear</h2>
-  <p class="intro">I fine-tuned F5-TTS on aligned New Testament recordings so that every dictionary word can be heard, including the 20,000 that nobody has
-  recorded. No one can listen to 20,000 clips, so my own speech recogniser does. Its hearing and the word are both turned into a pronunciation respelling,
-  and a clip is published only if the two match. Clips that fail are synthesised again with new seeds. Below are first takes that failed and the takes that
-  passed.</p>
-  <div class="voices" id="voices"></div>
-  <p class="note">Of 12,420 weak clips made again this way, 4,754 were replaced. 9,343 synthetic clips are live on the dictionary.</p>
+<section class="block" id="flow">
+  <div class="head"><h2>Flow Theory AI</h2><p>Managing Partner since 2025. We map how a business really runs, find where AI creates leverage, then build and hand
+  over the systems. <a href="https://www.flowtheoryai.com" target="_blank" rel="noopener">flowtheoryai.com ↗</a></p></div>
+  <div class="browser" id="ftB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Platform</span><button class="b-tab" data-p="ft-stratum" role="tab"><b>Stratum</b><small>our operations agent</small></button><button class="b-tab" data-p="ft-flow" role="tab"><b>From lead to delivery</b><small>24 skills, one workflow</small></button><button class="b-tab" data-p="ft-auto" role="tab"><b>Automations</b><small>scheduled and event-driven</small></button></div><div class="b-grp"><span>Method</span><button class="b-tab" data-p="ft-method" role="tab"><b>STRATUM method</b><small>seven phases</small></button><button class="b-tab" data-p="ft-roi" role="tab"><b>ROI model</b><small>what an automation is worth</small></button></div><div class="b-grp"><span>Clients</span><button class="b-tab" data-p="ft-apt" role="tab"><b>APT Locator</b><small>~55 h a week reclaimed</small></button><button class="b-tab" data-p="ft-arvyx" role="tab"><b>Arvyx</b><small>property intelligence SaaS</small></button><button class="b-tab" data-p="ft-elite" role="tab"><b>Elite Auto Plus</b><small>fleet agents, Niger</small></button><button class="b-tab" data-p="ft-empower" role="tab"><b>Empower Estates</b><small>CRM integration</small></button></div></nav><div class="b-stage">
+<article class="panel" id="ft-stratum">
+  <h3>Stratum: the operations agent I built for the company</h3>
+  <p class="muted">One assistant for the whole firm, answering from live data and acting through tools. A Claude agent on Node/Express with invite-only
+  access, roles and per-user tool permissions and credentials. SQLite keeps chats, an audit log of every query and action, corrections that turn into
+  learned rules, and 18 admin-editable workflow definitions injected into the agent. Alerts and commands also run through a Telegram bot, and a generator
+  builds a separate Stratum instance for each client. Click a bar to see what the agent does with that system.</p>
+  <div class="tools" id="stTools"></div>
+  <div class="tool-info" id="stToolInfo"></div>
+</article>
+<article class="panel" id="ft-flow">
+  <h3>From first call to delivered system, as 24 skills</h3>
+  <p class="muted">Each step of the consulting workflow is a skill the agent runs on request, with a person approving anything that leaves the company.
+  Click a step.</p>
+  <div class="flowline" id="stFlow"></div>
+  <div class="flow-info" id="stFlowInfo"></div>
+</article>
+<article class="panel" id="ft-auto">
+  <h3>Automations that run without anyone asking</h3>
+  <p class="muted">Scheduled jobs and webhooks on the same server, recorded in a registry that the agent can audit against what is actually live.</p>
+  <div class="autos" id="stAutos"></div>
+  <p class="muted small">Lessons from running them became public playbooks: <a href="https://github.com/yunusnetwork/playbooks" target="_blank" rel="noopener">automation drift audits,
+  webhook hardening, idempotent pollers, interview-to-report, the daily brief</a>.</p>
+</article>
+<article class="panel" id="ft-method">
+  <h3>STRATUM, the method</h3>
+  <div class="strat" id="strat"></div>
+  <p class="strat-d" id="stratD"></p>
+</article>
+<article class="panel" id="ft-roi">
+  <h3>What an automation is worth</h3>
+  <p class="muted">The model we use to size a build. Preset: APT Locator.</p>
+  <label class="lbl">hours reclaimed per week <output id="roiHo">55</output><input type="range" id="roiH" min="1" max="120" value="55"></label>
+  <label class="lbl">loaded cost per hour, low and high <output id="roiCo">$25 to $42</output>
+    <span class="dual"><input type="range" id="roiC1" min="10" max="150" value="25" aria-label="low cost"><input type="range" id="roiC2" min="10" max="150" value="42" aria-label="high cost"></span></label>
+  <label class="lbl">weeks per year <output id="roiWo">52</output><input type="range" id="roiW" min="10" max="52" value="52"></label>
+  <div class="roi-out"><b id="roiOut">$71,500 to $120,120</b><span>per year</span></div>
+</article>
+<article class="panel" id="ft-apt">
+  <h3>APT Locator</h3>
+  <p>One of the largest apartment-locating companies in the U.S. AI lead qualification, a suggestion bot that turned hours of unit research into seconds,
+  and an automated invoicing pipeline. I wrote the case study.</p>
+  <div class="kpis"><div><b>$72K to 120K</b><span>saved per year</span></div><div><b>~55 h</b><span>reclaimed per week</span></div><div><b>3</b><span>systems shipped</span></div></div>
+</article>
+<article class="panel" id="ft-arvyx">
+  <h3>Arvyx <a href="https://arvyx.ai" target="_blank" rel="noopener">arvyx.ai ↗</a></h3>
+  <p>Property intelligence SaaS for real-estate investors: one address in, owner identity, ranked comps, a defensible ARV, a deal score and an AI-written
+  offering memorandum out, in under a minute across 300+ markets.</p>
+  <div class="chips"><span>SaaS</span><span>LLM memos</span><span>Valuation</span><span>Payments</span></div>
+</article>
+<article class="panel" id="ft-elite">
+  <h3>Elite Auto Plus, Niger</h3>
+  <p>A car-rental company with no real-time view of its fleet. Autonomous agents connected to the tools it already used: fleet status, payment follow-ups,
+  daily briefings.</p>
+  <div class="chips"><span>Agents</span><span>Integrations</span><span>Daily briefs</span></div>
+</article>
+<article class="panel" id="ft-empower">
+  <h3>Empower Estates Network</h3>
+  <p>CRM integration and workflow automation. "Flow Theory AI did a great job helping us integrate our CRM and improve our overall business efficiency."</p>
+  <div class="chips"><span>CRM</span><span>Automation</span></div>
+</article></div></div>
 </section>
 
 <section class="block" id="oss">
-  <h2>Open source, extracted from this work</h2>
-  <p class="intro">All of these run in production on Awalăn. The first two generalise the method: one is the code, the other is the playbook.</p>
-  <div class="oss">
-    <a class="repo" href="https://github.com/yunusnetwork/pagewise" target="_blank" rel="noopener">
-      <h3>pagewise <span>Python library</span></h3>
-      <p>Pilot-first, budget-aware digitisation with vision LLMs. Forecast the cost from a spread sample, run the bulk through a resumable Gemini batch,
-      re-read only doubtful hOCR lines, and accept a new reading only if a coverage gate says it is better.</p>
-      <code>pip install git+https://github.com/yunusnetwork/pagewise</code>
-    </a>
-    <a class="repo" href="https://github.com/yunusnetwork/playbooks" target="_blank" rel="noopener">
-      <h3>playbooks <span>Claude Code skills</span></h3>
-      <p>Ten SKILL.md playbooks, each rule backed by a real failure. Digitising a scanned book, pilot then batch, rented-GPU runs, automatic judges and
-      verified synthetic data, plus business automation: drift audits, webhook hardening, idempotent pollers, interview-to-report and a daily brief.</p>
-      <code>cp -r playbooks/skills/pilot-then-batch ~/.claude/skills/</code>
-    </a>
-    <div class="repo try">
-      <h3>Try the language tools</h3>
-      <label for="tw">Type a Tamajaq word or phrase</label>
-      <input id="tw" value="təməẓẓuk" spellcheck="false" autocomplete="off">
-      <div class="keys" id="keys"></div>
-      <div class="tout">
-        <div><span>Tifinagh <select id="tv" aria-label="Tifinagh region"></select></span><b id="tTif" lang="tmh-Tfng"></b></div>
-        <div><span>Say it like, Tayərt</span><b id="tY"></b></div>
-        <div><span>Say it like, Tawəlləmmət</span><b id="tW"></b></div>
-        <div><span>IPA</span><b id="tI" class="mono"></b></div>
-      </div>
-      <p class="links"><a href="https://github.com/yunusnetwork/tifinagh" target="_blank" rel="noopener">tifinagh</a>: 12 regional alphabets, JS and Python, parity-tested ·
-      <a href="https://github.com/yunusnetwork/tamajaq-pronounce" target="_blank" rel="noopener">tamajaq-pronounce</a>: respelling and IPA with dialect rules ·
-      <a href="https://github.com/yunusnetwork/tifinagh-keyboards" target="_blank" rel="noopener">tifinagh-keyboards</a>: Windows, macOS, Keyman</p>
-    </div>
+  <div class="head"><h2>Open source</h2><p>Extracted from this work and published under MIT. The first two generalise the method: one is the code, the other is the playbook. The language libraries ship twin JavaScript and Python implementations held identical by a 20,000-case parity test in CI.</p></div>
+  <div class="oss-grid">
+    <article class="oss card feat">
+      <h3><a href="https://github.com/yunusnetwork/pagewise" target="_blank" rel="noopener">pagewise ↗</a></h3>
+      <p>Pilot-first, budget-aware digitisation with vision LLMs: forecast the cost from a spread sample, run the bulk through a resumable Gemini batch,
+      re-read only doubtful hOCR lines as stacked crops, and accept a new reading only if a coverage gate says it is better.</p>
+      <div class="est" id="est"><label class="lbl">pages <output id="estPo">2,027</output><input type="range" id="estP" min="100" max="10000" step="100" value="2000"></label>
+      <div class="est-out"><span>live <b id="estL"></b></span><span>batch <b id="estB"></b></span></div><small class="muted">at the cost per page measured on Foucauld's manuscript</small></div>
+      <button class="copy" data-copy="pip install git+https://github.com/yunusnetwork/pagewise">pip install …/pagewise</button>
+      <img class="badge" alt="test status" src="https://github.com/yunusnetwork/pagewise/actions/workflows/test.yml/badge.svg" loading="lazy">
+    </article>
+    <article class="oss card feat">
+      <h3><a href="https://github.com/yunusnetwork/playbooks" target="_blank" rel="noopener">playbooks ↗</a></h3>
+      <p>Ten Claude Code skills, each rule backed by a real failure. Pick one:</p>
+      <div class="pills" id="pbList"></div>
+      <p class="pb-d" id="pbD"></p>
+      <button class="copy" data-copy="git clone https://github.com/yunusnetwork/playbooks">git clone …/playbooks</button>
+    </article>
+    <article class="oss card">
+      <h3><a href="https://github.com/yunusnetwork/tifinagh" target="_blank" rel="noopener">tifinagh ↗</a></h3>
+      <p>Latin to Tifinagh in 12 regional alphabets plus Tamajaq in Arabic script. Regional ligatures, slanted letters, fallbacks for table gaps.</p>
+      <div class="mini"><input class="in" id="ossTif" value="awalăn" spellcheck="false" aria-label="Word"><span id="ossTifOut" lang="tmh-Tfng"></span></div>
+      <button class="copy" data-copy="git clone https://github.com/yunusnetwork/tifinagh">git clone …/tifinagh</button>
+      <img class="badge" alt="parity test status" src="https://github.com/yunusnetwork/tifinagh/actions/workflows/parity.yml/badge.svg" loading="lazy">
+    </article>
+    <article class="oss card">
+      <h3><a href="https://github.com/yunusnetwork/tamajaq-pronounce" target="_blank" rel="noopener">tamajaq-pronounce ↗</a></h3>
+      <p>Rule-based respelling and IPA for two dialects, returning the ids of the rules that fired so a UI can explain itself.</p>
+      <div class="mini"><input class="in" id="ossPron" value="tidət" spellcheck="false" aria-label="Word"><span id="ossPronOut"></span></div>
+      <button class="copy" data-copy="git clone https://github.com/yunusnetwork/tamajaq-pronounce">git clone …/tamajaq-pronounce</button>
+      <img class="badge" alt="parity test status" src="https://github.com/yunusnetwork/tamajaq-pronounce/actions/workflows/parity.yml/badge.svg" loading="lazy">
+    </article>
+    <article class="oss card">
+      <h3><a href="https://github.com/yunusnetwork/tifinagh-keyboards" target="_blank" rel="noopener">tifinagh-keyboards ↗</a></h3>
+      <p>12 phonetic keyboards generated from the converter's table: native Windows DLLs, macOS layouts, Keyman packages for phones. Stable ids so updates never renumber installs.</p>
+      <div class="mini kb" id="ossKb" aria-label="Keyboard preview"></div>
+      <button class="copy" data-copy="git clone https://github.com/yunusnetwork/tifinagh-keyboards">git clone …/tifinagh-keyboards</button>
+    </article>
   </div>
 </section>
 
 <section class="block" id="projects">
-  <h2>Projects</h2>
-  <div class="plist">
-    <article>
-      <h3><a href="https://awalan.tdina.org" target="_blank" rel="noopener">Awalăn</a></h3>
-      <p>The Tamajaq dictionary and course. A speech recogniser (MMS-1B fine-tuned on about 60 hours, 1.5% letter error on held-out read speech), an
-      NLLB-3.3B translator, F5-TTS voices, conjugation engines for every verb, Tifinagh and Arabic script, and a 102-lesson course with Anki decks
-      that update themselves. Runs on Cloudflare Pages, D1 and R2; models trained on rented A40 and H100 GPUs.</p>
-    </article>
-    <article>
-      <h3><a href="https://www.flowtheoryai.com" target="_blank" rel="noopener">Flow Theory AI</a> and Stratum</h3>
-      <p>At my AI consultancy I built Stratum, our operations platform: a Claude agent with 65 tools over the CRM, calendar, meeting transcripts,
-      documents, e-signature and banking, 24 skills for the audit-to-proposal workflow, and scheduled and webhook automations behind role-based access.
-      Client work includes AI lead qualification and invoicing for APT Locator (about 55 hours a week reclaimed) and
-      <a href="https://arvyx.ai" target="_blank" rel="noopener">Arvyx</a>, property intelligence for real-estate investors.</p>
-    </article>
-    <article>
-      <h3><a href="https://afesser.pages.dev" target="_blank" rel="noopener">Afəssər</a></h3>
-      <p>A Quran commentary in Tamajaq, read from a scanned Arabic-script book, shown in Latin, Tifinagh or Arabic script and voiced verse by verse.
-      Installable and works offline.</p>
-    </article>
-    <article>
-      <h3>Smaller builds</h3>
-      <p><a href="https://handypantry.vercel.app" target="_blank" rel="noopener">Handy Pantry</a> (receipt scanning, recipes from what is in stock) ·
-      <a href="https://github.com/yunusnetwork/eventops" target="_blank" rel="noopener">EventOps</a> (business logic in Postgres) ·
-      <a href="https://github.com/yunusnetwork/yt-to-telegram" target="_blank" rel="noopener">YouTube to Telegram bot</a> ·
-      patient-records automation at True Care Physicians (HIPAA).</p>
-    </article>
+  <div class="head"><h2>Projects</h2><p>Click a card for the stack and how it works.</p></div>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button class="on" data-f="all">All</button><button data-f="ai">AI and ML</button><button data-f="web">Web and apps</button><button data-f="auto">Automation</button><button data-f="data">Data</button>
   </div>
+  <div class="proj-grid" id="projGrid"></div>
 </section>
 
+<section class="block" id="about">
+  <div class="head"><h2>About</h2><p>Skills wired to the work, the path here, and the languages I work in.</p></div>
+  <div class="tabs" role="tablist"><button class="on" data-t="t-skills">Skills graph</button><button data-t="t-journey">Journey</button><button data-t="t-langs">Languages</button></div>
+  <div class="tabp on" id="t-skills">
+  <p class="muted">Hover a skill or a project to see the connections.</p>
+  <div class="graph card" id="graph"></div>
+</div>
+  <div class="tabp" id="t-journey">
+  
+  <div class="tl" id="tl"></div>
+  <div class="tl-card card" id="tlCard"></div>
+  <div class="certs"><span>Cisco, Introduction to Cybersecurity</span><span>HIPAA certified</span><span>IBM Back-End Development coursework</span></div>
+</div>
+  <div class="tabp" id="t-langs">
+  <p class="muted">Click the Tamajaq card to cycle its scripts.</p>
+  <div class="langs">
+    <button class="lang card" id="tmqCard"><b>Tamajaq</b><span class="say" id="tmqSay">Ma dər tole?</span><small>native, Tayərt dialect</small></button>
+    <div class="lang card"><b>English</b><span class="say">How are you?</span><small>fluent</small></div>
+    <div class="lang card"><b>French</b><span class="say">Comment ça va ?</span><small>fluent</small></div>
+    <div class="lang card"><b>Arabic</b><span class="say" lang="ar" dir="rtl">كيف حالك؟</span><small>fluent</small></div>
+    <div class="lang card"><b>Hausa</b><span class="say">Yaya kake?</span><small>conversational</small></div>
+  </div>
+</div>
+</section>
 <section class="block contact" id="contact">
-  <h2>Get in touch</h2>
-  <p>AI and ML roles, language technology, or a business that wants its operations automated. I speak Tamajaq, English, French, Arabic and Hausa.</p>
+  <h2>Let's build something.</h2>
+  <p>AI and ML roles, language technology, or a business that needs its operations to flow.</p>
   <div class="cta">
-    <a class="btn primary" href="mailto:yunuskoun@gmail.com">yunuskoun@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/yunus-kounkourou-063030271/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/yunusnetwork" target="_blank" rel="noopener">GitHub</a>
+    <button class="btn primary" id="copyMail" data-mail="yunuskoun@gmail.com">yunuskoun@gmail.com · copy</button>
+    <a class="btn" href="mailto:yunuskoun@gmail.com">Send an email</a>
+    <a class="btn" href="https://www.linkedin.com/in/yunus-kounkourou-063030271/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/yunusnetwork" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">© 2026 Yunus Kounkourou · scans: Foucauld, <i>Dictionnaire touareg-français</i>, public domain</footer>
+<footer class="foot">
+  <span>© <span id="yr">2026</span> Yunus Kounkourou</span>
+  <span class="muted">Hand-built, no frameworks. Ctrl K jumps anywhere. Scans: Foucauld, <i>Dictionnaire touareg-français</i>, public domain.</span>
+</footer>
+
+<div class="cmd" id="cmd" hidden>
+  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Jump to">
+    <input id="cmdIn" placeholder="Jump to… (try 'voice', 'stratum', 'email')" autocomplete="off">
+    <ul id="cmdList"></ul>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="assets/js/tifinagh.js"></script>
 <script src="assets/js/pron-tables.js"></script>
 <script src="assets/js/pron.js"></script>
+<script src="assets/js/verbs.js"></script>
 <script src="showcase/data.js"></script>
 <script src="assets/app.js"></script>
 </body>

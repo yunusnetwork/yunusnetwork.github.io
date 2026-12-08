@@ -1,14 +1,14 @@
 /* tifinagh.js - Latin (Prasse spelling) -> Tifinagh, by region (2026-11-28)
    window.TIF.convert(text, variety, {finals: false, spaces: true}) -> string
-   The table below is the single source of the letter rules; scripts/dictionary_data/tifinagh.py reads it from this file
-   (between the TABLES markers) so the Python copy (Anki) gives exactly the same output (check: node website/tifinagh_check.mjs).
+   The table below is the single source of the letter rules; tifinagh.py reads it from this file
+   (between the TABLES markers) so the Python twin gives exactly the same output (check: node tests/parity.mjs).
    Rules (Kossmann 2011 p. 9 after Elghamis 2011; Prasse, Tahaggart course p. 15; Sudlow 2008 p. 32):
    - consonants only; doubled consonants written once; vowels inside a word not written;
    - a word-final a / ă / â is written with the dot •; option 'finals': final i / e also as y, final u / o as w (Prasse, Sudlow: 'sometimes');
    - a dotted (emphatic) consonant uses its own sign where the region has one, else the plain sign (Aïr writes ḍ like d, ṭ like t ...);
    - Prasse's ty / dy (Tayərt palatal t / d) use the region's č / ǧ sign if it has one, else plain t / d;
    - hyphens join (clitics are part of the word); option 'spaces': off = no spaces between words (the traditional way).
-   Signs are chosen to LOOK like each region's printed sign (cells of data/tifinagh/compare.html); where Unicode Tifinagh has no such
+   Signs are chosen to LOOK like each region's printed sign ; where Unicode Tifinagh has no such
    shape a look-alike symbol is used (listed in 'approx'). */
 (function () {
   /*TABLES_START*/
@@ -162,50 +162,16 @@
   }
   TABLES.arb = {"name": "Arabic script (Sahel, after Sudlow)", "src": "Sudlow 2008 pp. 32-33", "map": ARB, "approx": [], "arabic": true};
 
-  /* Arabic script as the Tamajaq tafsir writes it (Muḥammad al-Ḥanafī, ed. 2022; in Tawəlləmmət; 2026-12-02): a word the book contains is written as the
-     book writes it (window.ARBTAF, data/arb-tafsir.js, loaded on demand: 3,715 dictionary words); any other word by the book's own rules,
-     learned from 167k word pairs (book letters reproduced for 53% of words vs 32% with the Sahel/Sudlow rules): ݣ for g; a first vowel
-     on a bare alif; ə not written; long vowels with ا ي و, also at the end; final consonant with sukun. Emphatics stay Prasse's (the book's
-     ص ط ض are word by word, not a rule). */
-  const ARBT = Object.assign({}, ARB, {"g": "ݣ"});
-  function arabicWordTafsir(w) {
-    const key = w.replace(/[_'’ʼ]/g, "");
-    if (/^a[ḷl][ḷl]ah?$/i.test(key)) return "اللَّه";
-    if (typeof window !== "undefined" && window.ARBTAF && window.ARBTAF[key]) return window.ARBTAF[key];
-    const L = letters(key.replace(/-/g, ""));
-    let out = "";
-    for (let i = 0; i < L.length; i++) {
-      const ch = L[i];
-      if (VOW.includes(ch)) {
-        const mark = SHORT.includes(ch) || LONG_A.includes(ch) ? FATHA : LONG_I.includes(ch) ? KASRA : DAMMA;
-        if (!out) { out += "ا" + mark; if (!SHORT.includes(ch) && !LONG_A.includes(ch)) out += mark === KASRA ? "ي" : "و"; continue; }
-        if (ch === "ə") { if (!/[ً-ْ]$/.test(out)) out += SUKUN; continue; }
-        out += mark;
-        if (!SHORT.includes(ch)) out += LONG_A.includes(ch) ? "ا" : LONG_I.includes(ch) ? "ي" : "و";
-        continue;
-      }
-      if (!/\p{L}/u.test(ch)) { out += ch; continue; }
-      const c = ARBT[ch] || ARBT[PLAIN[ch]] || "";
-      if (!c) continue;
-      out += c;
-      if (L[i + 1] === ch) { out += SHADDA; i++; }
-      const nx = L[i + 1];
-      if (!nx || (!VOW.includes(nx) && /\p{L}/u.test(nx))) out += SUKUN;
-    }
-    return out;
-  }
-  TABLES.arbt = {"name": "Arabic script (Azawagh)", "src": "Tarjamat al-Qurʾān bi-lughat Tamājaq (2022)", "map": ARBT, "approx": [], "arabic": true};
-
   function convert(text, v, o) {
     o = Object.assign({finals: false, spaces: true}, o || {});
-    if (v === "arb" || v === "arbt") { const fw = v === "arb" ? arabicWord : arabicWordTafsir; return String(text || "").split(/(\s+)/).map(p => /^\s+$/.test(p) ? " " : p ? p.split("/").map(fw).join("/") : "").join(""); }
+    if (v === "arb") { const fw = arabicWord; return String(text || "").split(/(\s+)/).map(p => /^\s+$/.test(p) ? " " : p ? p.split("/").map(fw).join("/") : "").join(""); }
     if (!TABLES[v]) v = "gof";
     const parts = String(text || "").split(/(\s+)/);
     const res = [];
     for (const p of parts) {
       if (!p) continue;
       if (/^\s+$/.test(p)) { if (o.spaces) res.push(" "); continue; }
-      res.push(p.split("/").map(q => word(q, v, o)).join("/"));    // 2026-12-06: 'sg/pl' = two words (the singular's final vowel was lost)
+      res.push(p.split("/").map(q => word(q, v, o)).join("/"));    // 'sg/pl' = two words (the singular's final vowel was lost)
     }
     return res.join("");
   }

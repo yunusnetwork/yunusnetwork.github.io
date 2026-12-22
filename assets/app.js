@@ -63,7 +63,7 @@
   if (!reduce) ['tif', 'arb', 'lat'].forEach((s, i) => setTimeout(() => { if (!userPicked) showName(s); }, 2800 + i * 2200));
 
   /* ---------- typed roles ---------- */
-  const roles = ['speech recognition for a low-resource language', 'translation models for Tamajaq', 'AI systems that save businesses real hours',
+  const roles = ['AI systems that save businesses real hours', 'speech recognition for a low-resource language', 'SaaS products from back end to front end', 'translation models for Tamajaq',
     'vision-LLM pipelines that read 130-year-old books', 'voices that pass their own listening test', 'open-source tools for the Tuareg scripts'];
   const typed = $('#typed');
   if (!reduce) {
@@ -667,7 +667,7 @@ say it    <span class="s">${esc(awIpa ? awIpa.r : '')}</span>   IPA <span class=
   const out = $('#termOut'), tin = $('#termIn');
   const hist = []; let hi = -1;
   const print = (html, cls = '') => { out.append(el('div', { class: cls, html })); out.scrollTop = out.scrollHeight; };
-  const LINKS = { awalan: 'https://awalan.tdina.org', github: 'https://github.com/yunusnetwork', linkedin: 'https://www.linkedin.com/in/yunus-kounkourou-063030271/',
+  const LINKS = { awalan: 'https://awalan.tdina.org', github: 'https://github.com/yunusnetwork', linkedin: 'https://www.linkedin.com/in/yunuskounkourou/',
     arvyx: 'https://arvyx.ai', flow: 'https://www.flowtheoryai.com', afesser: 'https://afesser.pages.dev', tifinagh: 'https://github.com/yunusnetwork/tifinagh',
     pronounce: 'https://github.com/yunusnetwork/tamajaq-pronounce', keyboards: 'https://github.com/yunusnetwork/tifinagh-keyboards' };
   const CMDS = {
@@ -1102,14 +1102,14 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
         log: ['shortlist of {k} units built in {s}s', '{k} units filtered out: no pets allowed', 'specials refreshed for {k} properties'] },
       { t: 'Invoicing', s: [['◎', 'Lease signed', 'stage change in the CRM'], ['▤', 'Invoice', 'commission + PDF'], ['✉', 'Send and track', 'opened, due date'], ['✓', 'Reconcile', 'payment matched, reminders if late']], o: 'No commission falls through the cracks',
         log: ['invoice #{n} generated and sent', 'payment matched to invoice #{n}', 'reminder sent: invoice #{n} is 7 days late'] }] },
-    { n: 'Elite Auto Plus', t: 'Car rental, Niger', k: [['7:00', 'daily fleet brief'], ['24/7', 'booking replies']], w: [
+    { n: 'Elite Auto Plus', t: 'Car rental, Niger', k: [['+23%', 'fleet utilization in 90 days'], ['18 days', 'faster payment collection']], w: [
       { t: 'Fleet status brief', s: [['◎', 'Bookings', 'rentals and returns'], ['✦', 'Status per car', 'out, due, idle, in service'], ['⚠', 'Exceptions', 'late returns, service due'], ['➜', '7:00 brief', 'to the manager\'s phone']], o: 'The whole fleet on one phone screen, every morning',
         log: ['brief sent: {k} cars out, 2 due back today', 'car #{k} flagged: service due in 300 km', 'late return detected: car #{k}, 3 h'] },
       { t: 'Payment follow-ups', s: [['◎', 'Rental closed', 'balance still open'], ['✉', 'Reminder 1', 'same day, polite'], ['✉', 'Reminder 2', 'after 3 days, with amount'], ['⚑', 'Escalate', 'to the manager, with history']], o: 'Late payments chased without anyone having to remember',
         log: ['reminder 1 sent for rental #{n}', 'rental #{n} paid after reminder 2', 'escalated: rental #{n}, 9 days open'] },
       { t: 'Booking intake', s: [['◎', 'Customer message', 'dates and car type'], ['⌕', 'Availability', 'checked against the fleet'], ['✦', 'Quote', 'price and deposit'], ['✓', 'Hold', 'car reserved, staff notified']], o: 'Requests answered in minutes, day or night',
         log: ['quote sent in {s}s for a {k}-day rental', 'car #{k} held until deposit', 'request outside hours answered at 23:{k}'] }] },
-    { n: 'Empower Estates', t: 'Real-estate network', k: [['1', 'pipeline, not five inboxes'], ['weekly', 'pipeline review']], w: [
+    { n: 'Empower Estates', t: 'Real-estate wholesaling', k: [['3 to 5x', 'faster buyer outreach'], ['near zero', 'duplicate seller calls']], w: [
       { t: 'CRM integration', s: [['◎', 'Lead sources', 'forms, ads, referrals'], ['✦', 'Clean', 'dedupe, enrich, tag'], ['▤', 'Pipeline', 'right stage, right agent'], ['✓', 'Tasks', 'follow-ups scheduled']], o: 'Every lead in one clean pipeline',
         log: ['duplicate merged: lead #{n}', 'lead #{n} enriched and tagged "buyer"', 'follow-up task created for an agent'] },
       { t: 'Weekly pipeline review', s: [['◷', 'Monday 8:00', 'scheduled'], ['⌕', 'Health check', 'stalled deals, no next step'], ['✦', 'Next actions', 'drafted per agent'], ['➜', 'Report', 'to the team lead']], o: 'Nothing stalls unnoticed',
@@ -1357,7 +1357,7 @@ Native speaker of Tamajaq; English, French, Arabic, Hausa.`),
         ['lab-tif', 'Tifinagh', 'One spelling, every regional alphabet', 'tif', 1]]],
       ['aw', '3 · Listen and speak', [
         ['lab-asr', 'Speech recognition', 'MMS-1B fine-tuned on 51 h of radio', 'wave', 2],
-        ['lab-mt', 'Translation', 'NLLB-200 3.3B, Tamajaq ↔ English/French', 'mt', 1],
+        ['lab-mt', 'Translation', 'NLLB-200 3.3B and a Qwen3-14B LoRA', 'mt', 1],
         ['sc-voice', 'Synthetic voices', '9,343 clips that passed a judge', 'voice', 1]]],
       ['aw', '4 · Ship it', [
         ['lab-edge', 'Serving at the edge', 'Cloudflare + serverless GPU', 'edge', 2],

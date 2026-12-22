@@ -53,11 +53,11 @@
         <button data-s="tif" lang="tmh-Tfng">ⵜⵉⴼⵉⵏⴰⵖ</button>
         <button data-s="arb" lang="ar">عربي</button>
       </div>
-      <p class="role">I build <span class="typed" id="typed" aria-live="polite">speech recognition for a low-resource language</span><span class="caret">▍</span></p>
-      <p class="lead">AI and ML engineer, Computer Science graduate of Georgia State University's Honors College, and Managing Partner at <b>Flow Theory AI</b>. I fine-tune speech, translation and voice models, build the data pipelines that feed them, and ship them as products. The hard case I chose: <b>Tamajaq</b>, my mother tongue, a language with millions of speakers and almost no digital tools.</p>
+      <p class="role">I build <span class="typed" id="typed" aria-live="polite">AI systems that save businesses real hours</span><span class="caret">▍</span></p>
+      <p class="lead">AI and ML engineer, Computer Science graduate of Georgia State University's Honors College, and Co-Founder and Managing Partner at <b>Flow Theory AI</b>. Two kinds of work: AI agents, automation and SaaS products for businesses, and speech, translation and voice models I train myself and ship as products. The hard case I chose: <b>Tamajaq</b>, my mother tongue, a language with millions of speakers and almost no digital tools.</p>
       <div class="cta">
         <a class="btn primary" href="#awalan">See the work</a>
-        <a class="btn" href="#oss">Open source</a>
+        <a class="btn" href="#flow">Client work</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -76,7 +76,7 @@
   <button class="stat" data-tip="Ten dictionaries plus a course vocabulary, 1893 to 2009, read from scans with vision-LLM pipelines and parsed by layout."><b data-count="95000" data-suffix="+">0</b><span>dictionary entries made searchable</span></button>
   <button class="stat" data-tip="Masqueray 1893, Cid Kaoui, Nehlil, Foucauld (printed and handwritten), Prasse 2003, Heath 2006, Soutéba 2007, Sudlow 2008, Dictionnaire Imagé 2009, Prasse's Tahaggart course."><b data-count="11">0</b><span>dictionaries digitized and cross-linked</span></button>
   <button class="stat" data-tip="500 radio news bulletins transcribed, settled between two listeners, and forced-aligned word by word on rented A40 GPUs."><b data-count="51" data-suffix=" h">0</b><span>radio speech aligned to the word</span></button>
-  <button class="stat" data-tip="MMS-1B speech recogniser, NLLB-200 3.3B translator, F5-TTS voices for three dialects, ByT5 corrector, KenLM decoders."><b data-count="1" data-suffix="B+">0</b><span>parameter models fine-tuned</span></button>
+  <button class="stat" data-tip="MMS-1B speech recogniser, NLLB-200 3.3B and Qwen3-14B LoRA translators, F5-TTS voices for three dialects, ByT5 corrector, KenLM decoders."><b data-count="1" data-suffix="B+">0</b><span>parameter models fine-tuned</span></button>
   <button class="stat" data-tip="Synthetic word recordings published only if our own recogniser hears the right pronunciation."><b data-count="9343">0</b><span>voice clips that passed an automatic judge</span></button>
   <button class="stat" data-tip="Saved per week for APT Locator through AI lead qualification, a research bot and invoice automation."><b data-count="55" data-prefix="~" data-suffix=" h">0</b><span>reclaimed weekly for a client</span></button>
 </section>
@@ -93,7 +93,7 @@
   <div class="head"><h2>Awalăn: the full language stack for Tuareg</h2><p>Since March 2025, from scanned books to a live product: 16 printed and handwritten sources read and linked by
   consonantal root, grammar engines that conjugate every verb, a speech recogniser, a translator, synthetic voices and a 102-lesson course. Live at
   <a href="https://awalan.tdina.org" target="_blank" rel="noopener">awalan.tdina.org ↗</a>. Pick a demo; each one runs on the project's real data.</p></div>
-  <div class="browser" id="awB"><nav class="b-nav pipe" role="tablist" aria-label="Demos"><div class="b-grp"><span><i>1</i>Read the sources</span><button class="b-tab" data-p="sc-fou" role="tab"><b>Handwritten dictionary</b><small>vision LLM, 2,027 pages</small></button><button class="b-tab" data-p="sc-ocr" role="tab"><b>OCR repair</b><small>only the lines that failed</small></button><button class="b-tab" data-p="lab-sources" role="tab"><b>Eleven dictionaries</b><small>sources on one timeline</small></button><button class="b-tab" data-p="lab-pipe" role="tab"><b>Line to linked entry</b><small>the parsing pipeline</small></button></div><div class="b-grp"><span><i>2</i>Model the language</span><button class="b-tab" data-p="lab-root" role="tab"><b>Consonant skeletons</b><small>root alignment</small></button><button class="b-tab" data-p="lab-conj" role="tab"><b>Verb engine</b><small>every person, every aspect</small></button><button class="b-tab" data-p="lab-pron" role="tab"><b>Pronunciation</b><small>respelling and IPA</small></button><button class="b-tab" data-p="lab-tif" role="tab"><b>Tifinagh</b><small>12 regional alphabets</small></button></div><div class="b-grp"><span><i>3</i>Listen and speak</span><button class="b-tab" data-p="lab-asr" role="tab"><b>Speech recognition</b><small>MMS-1B fine-tuned</small></button><button class="b-tab" data-p="lab-mt" role="tab"><b>Translation</b><small>NLLB-200 3.3B</small></button><button class="b-tab" data-p="sc-voice" role="tab"><b>Synthetic voice</b><small>F5-TTS, judged by ear</small></button><button class="b-tab" data-p="lab-tts" role="tab"><b>The voice judge</b><small>try a mishearing</small></button></div><div class="b-grp"><span><i>4</i>Ship it</span><button class="b-tab" data-p="lab-edge" role="tab"><b>Serving at the edge</b><small>Cloudflare + serverless GPU</small></button><button class="b-tab" data-p="lab-learn" role="tab"><b>102-lesson course</b><small>A1 to able to teach</small></button></div></nav><div class="b-stage"><article class="panel sc" id="sc-fou">
+  <div class="browser" id="awB"><nav class="b-nav pipe" role="tablist" aria-label="Demos"><div class="b-grp"><span><i>1</i>Read the sources</span><button class="b-tab" data-p="sc-fou" role="tab"><b>Handwritten dictionary</b><small>vision LLM, 2,027 pages</small></button><button class="b-tab" data-p="sc-ocr" role="tab"><b>OCR repair</b><small>only the lines that failed</small></button><button class="b-tab" data-p="lab-sources" role="tab"><b>Eleven dictionaries</b><small>sources on one timeline</small></button><button class="b-tab" data-p="lab-pipe" role="tab"><b>Line to linked entry</b><small>the parsing pipeline</small></button></div><div class="b-grp"><span><i>2</i>Model the language</span><button class="b-tab" data-p="lab-root" role="tab"><b>Consonant skeletons</b><small>root alignment</small></button><button class="b-tab" data-p="lab-conj" role="tab"><b>Verb engine</b><small>every person, every aspect</small></button><button class="b-tab" data-p="lab-pron" role="tab"><b>Pronunciation</b><small>respelling and IPA</small></button><button class="b-tab" data-p="lab-tif" role="tab"><b>Tifinagh</b><small>12 regional alphabets</small></button></div><div class="b-grp"><span><i>3</i>Listen and speak</span><button class="b-tab" data-p="lab-asr" role="tab"><b>Speech recognition</b><small>MMS-1B fine-tuned</small></button><button class="b-tab" data-p="lab-mt" role="tab"><b>Translation</b><small>NLLB-200 3.3B, Qwen3-14B LoRA</small></button><button class="b-tab" data-p="sc-voice" role="tab"><b>Synthetic voice</b><small>F5-TTS, judged by ear</small></button><button class="b-tab" data-p="lab-tts" role="tab"><b>The voice judge</b><small>try a mishearing</small></button></div><div class="b-grp"><span><i>4</i>Ship it</span><button class="b-tab" data-p="lab-edge" role="tab"><b>Serving at the edge</b><small>Cloudflare + serverless GPU</small></button><button class="b-tab" data-p="lab-learn" role="tab"><b>102-lesson course</b><small>A1 to able to teach</small></button></div></nav><div class="b-stage"><article class="panel sc" id="sc-fou">
   <h3>A handwritten dictionary, page by page</h3>
   <p class="muted">Charles de Foucauld wrote his Tuareg dictionary by hand around 1910: 2,027 pages of French cursive with Tifinagh, special letters and
   abbreviations. The Internet Archive OCR averaged 36% confidence, so its text was useless. A vision model read every page into structured JSON in one
@@ -162,10 +162,11 @@
         </div>
       </div>
     </article><article class="lab panel" id="lab-mt">
-      <h3>Translation: NLLB-200 fine-tuned</h3>
+      <h3>Translation: NLLB-200 and Qwen3 fine-tuned</h3>
       <p class="muted">Tamajaq to English, chrF++ on held-out sets (higher is better). 384k training pairs: radio, Bible verses, dictionary examples, and pairs generated from verified grammar rules.</p>
       <div class="pills" id="mtModels"></div>
       <div class="chart" id="mtChart"></div>
+      <p class="muted">Newest: a LoRA on Qwen3-14B, trained on 127k pairs kept only where two independent translations agree, scores 54.5 chrF++ on held-out radio news.</p>
     </article><article class="panel sc" id="sc-voice">
   <h3>A voice checked by an ear</h3>
   <p class="muted">I fine-tuned F5-TTS on aligned New Testament recordings so that every dictionary word can be heard, including the 20,000 that nobody
@@ -229,9 +230,9 @@
 </section>
 
 <section class="block" id="flow">
-  <div class="head"><h2>Flow Theory AI</h2><p>Managing Partner since 2025. We map how a business really runs, find where AI creates leverage, then build and hand
-  over the systems. <a href="https://www.flowtheoryai.com" target="_blank" rel="noopener">flowtheoryai.com ↗</a></p></div>
-  <div class="browser" id="ftB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Platform</span><button class="b-tab" data-p="ft-stratum" role="tab"><b>Stratum</b><small>our operations agent</small></button><button class="b-tab" data-p="ft-flow" role="tab"><b>From lead to delivery</b><small>24 skills, one workflow</small></button><button class="b-tab" data-p="ft-auto" role="tab"><b>Automations</b><small>scheduled and event-driven</small></button><button class="b-tab" data-p="ft-clients" role="tab"><b>Client systems</b><small>Stratum, deployed for clients</small></button></div><div class="b-grp"><span>Method</span><button class="b-tab" data-p="ft-method" role="tab"><b>STRATUM method</b><small>seven phases</small></button><button class="b-tab" data-p="ft-roi" role="tab"><b>ROI model</b><small>what an automation is worth</small></button></div><div class="b-grp"><span>Clients</span><button class="b-tab" data-p="ft-apt" role="tab"><b>APT Locator</b><small>~55 h a week reclaimed</small></button><button class="b-tab" data-p="ft-arvyx" role="tab"><b>Arvyx</b><small>property intelligence SaaS</small></button><button class="b-tab" data-p="ft-elite" role="tab"><b>Elite Auto Plus</b><small>fleet agents, Niger</small></button><button class="b-tab" data-p="ft-empower" role="tab"><b>Empower Estates</b><small>CRM integration</small></button></div></nav><div class="b-stage">
+  <div class="head"><h2>Flow Theory AI</h2><p>Co-Founder and Managing Partner since 2025. We find where a business loses time and money, build the fix in the client's own accounts, and keep it
+  working. Fixed price, and the client owns everything. <a href="https://www.flowtheoryai.com" target="_blank" rel="noopener">flowtheoryai.com ↗</a></p></div>
+  <div class="browser" id="ftB"><nav class="b-nav" role="tablist" aria-label="Demos"><div class="b-grp"><span>Platform</span><button class="b-tab" data-p="ft-stratum" role="tab"><b>Stratum</b><small>our operations agent</small></button><button class="b-tab" data-p="ft-flow" role="tab"><b>From lead to delivery</b><small>24 skills, one workflow</small></button><button class="b-tab" data-p="ft-auto" role="tab"><b>Automations</b><small>scheduled and event-driven</small></button><button class="b-tab" data-p="ft-clients" role="tab"><b>Client systems</b><small>Stratum, deployed for clients</small></button></div><div class="b-grp"><span>Method</span><button class="b-tab" data-p="ft-method" role="tab"><b>STRATUM method</b><small>seven phases</small></button><button class="b-tab" data-p="ft-roi" role="tab"><b>ROI model</b><small>what an automation is worth</small></button></div><div class="b-grp"><span>Clients</span><button class="b-tab" data-p="ft-apt" role="tab"><b>APT Locator</b><small>~55 h a week reclaimed</small></button><button class="b-tab" data-p="ft-arvyx" role="tab"><b>Arvyx</b><small>a full SaaS, built end to end</small></button><button class="b-tab" data-p="ft-elite" role="tab"><b>Elite Auto Plus</b><small>+23% fleet utilization</small></button><button class="b-tab" data-p="ft-empower" role="tab"><b>Empower Estates</b><small>3 to 5x faster buyer outreach</small></button></div></nav><div class="b-stage">
 <article class="panel" id="ft-stratum">
   <h3>Stratum: the operations agent I built for the company</h3>
   <p class="muted">One assistant for the whole firm, answering from live data and acting through tools. A Claude agent on Node/Express with invite-only
@@ -280,23 +281,31 @@
   <p>One of the largest apartment-locating companies in the U.S. AI lead qualification, a suggestion bot that turned hours of unit research into seconds,
   and an automated invoicing pipeline. I wrote the case study.</p>
   <div class="kpis"><div><b>$72K to 120K</b><span>saved per year</span></div><div><b>~55 h</b><span>reclaimed per week</span></div><div><b>3</b><span>systems shipped</span></div></div>
+  <p class="cs-more"><a href="https://www.flowtheoryai.com/case-studies/apt-locator" target="_blank" rel="noopener">Read the case study on flowtheoryai.com ↗</a></p>
 </article>
 <article class="panel" id="ft-arvyx">
   <h3>Arvyx <a href="https://arvyx.ai" target="_blank" rel="noopener">arvyx.ai ↗</a></h3>
   <p>Property intelligence SaaS for real-estate investors: one address in, owner identity, ranked comps, a defensible ARV, a deal score and an AI-written
-  offering memorandum out, in under a minute across 300+ markets.</p>
-  <div class="chips"><span>SaaS</span><span>LLM memos</span><span>Valuation</span><span>Payments</span></div>
+  offering memorandum out, in under a minute across 300+ markets. Built for Empower Estates Network as the product they sell to investors.</p>
+  <p>I built across the back end, front end and landing page: the GoHighLevel app that runs a report from a CRM contact and writes the numbers back,
+  the paywall and free preview, the dashboard, saved reports and deal tools, the marketplace and the Chrome extension.</p>
+  <div class="chips"><span>SaaS</span><span>GoHighLevel app</span><span>Valuation</span><span>Payments</span><span>Chrome extension</span></div>
+  <p class="cs-more"><a href="https://www.flowtheoryai.com/case-studies/empower-estates-network" target="_blank" rel="noopener">Read the case study on flowtheoryai.com ↗</a></p>
 </article>
 <article class="panel" id="ft-elite">
   <h3>Elite Auto Plus, Niger</h3>
-  <p>A car-rental company with no real-time view of its fleet. Autonomous agents connected to the tools it already used: fleet status, payment follow-ups,
-  daily briefings.</p>
-  <div class="chips"><span>Agents</span><span>Integrations</span><span>Daily briefs</span></div>
+  <p>A car-rental company serving corporate clients, NGOs and government contractors, with no live view of its fleet. Four AI agents on the tools it
+  already used: fleet, revenue and bookings, payments, and daily operations. Results after 90 days:</p>
+  <div class="kpis"><div><b>+23%</b><span>fleet utilization</span></div><div><b>18 days</b><span>faster payment collection</span></div><div><b>60%</b><span>fewer daily admin hours</span></div><div><b>~2 h a day</b><span>back for the founders</span></div></div>
+  <p class="cs-more"><a href="https://www.flowtheoryai.com/case-studies/elite-auto-plus" target="_blank" rel="noopener">Read the case study on flowtheoryai.com ↗</a></p>
 </article>
 <article class="panel" id="ft-empower">
   <h3>Empower Estates Network</h3>
-  <p>CRM integration and workflow automation. "Flow Theory AI did a great job helping us integrate our CRM and improve our overall business efficiency."</p>
-  <div class="chips"><span>CRM</span><span>Automation</span></div>
+  <p>A fast-growing real-estate wholesaler. Part one rebuilt the sales operation inside their CRM: every record for one property merged so each seller
+  hears from one rep, cash buyers matched and contacted within minutes of a contract, and instant alerts to the founders on hot leads. Part two was
+  Arvyx, the SaaS they now sell. "Flow Theory AI did a great job helping us integrate our CRM and improve our overall business efficiency."</p>
+  <div class="kpis"><div><b>Near zero</b><span>duplicate seller calls</span></div><div><b>3 to 5x</b><span>faster buyer outreach</span></div></div>
+  <p class="cs-more"><a href="https://www.flowtheoryai.com/case-studies/empower-estates-network" target="_blank" rel="noopener">Read the case study on flowtheoryai.com ↗</a></p>
 </article></div></div>
 </section>
 
@@ -376,11 +385,12 @@
 </section>
 <section class="block contact" id="contact">
   <h2>Let's build something.</h2>
-  <p>AI and ML roles, language technology, or a business that needs its operations to flow.</p>
+  <p>A business that needs its operations to flow, an AI or SaaS build, or language technology.</p>
   <div class="cta">
-    <button class="btn primary" id="copyMail" data-mail="yunuskoun@gmail.com">yunuskoun@gmail.com · copy</button>
+    <a class="btn primary" href="https://cal.com/flow-theory-ai/strategy-call" target="_blank" rel="noopener">Book a free strategy call ↗</a>
+    <button class="btn" id="copyMail" data-mail="yunuskoun@gmail.com">yunuskoun@gmail.com · copy</button>
     <a class="btn" href="mailto:yunuskoun@gmail.com">Send an email</a>
-    <a class="btn" href="https://www.linkedin.com/in/yunus-kounkourou-063030271/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://www.linkedin.com/in/yunuskounkourou/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="btn" href="https://github.com/yunusnetwork" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </section>

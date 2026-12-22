@@ -876,3 +876,6 @@ html { overflow-x: clip; }
 #glyphs { will-change: contents; }
 .rib-t { will-change: transform; }
 html, body { overflow-anchor: none; }
+
+.cs-more { margin-top: 14px; font-size: 14px; }
+.cs-more a { color: var(--gold); text-decoration: none; border-bottom: 1px solid currentColor; }
